@@ -90,11 +90,18 @@ async function start() {
     data = await (await fetch("data.json", { cache: "no-cache" })).json();
     if (data?.format !== "llm-super-bench-results-site" || !Array.isArray(data.runs)) throw new Error();
   } catch {
-    $("loading").textContent = "The results could not be loaded. Try again in a moment.";
+    const cell = $("loading");
+    cell.setAttribute("role", "alert");
+    cell.textContent = "";
+    cell.append("The results could not be loaded. ", h("button", { type: "button", class: "retry", on: { click: () => location.reload() } }, "Try again"));
     return;
   }
-  $("loading").hidden = true;
   const runs = data.runs;
+  // With fewer than two runs there is nothing to compare or narrow down, so those controls stay out of the way.
+  const few = runs.length < 2;
+  document.body.classList.toggle("one-run", few);
+  document.querySelector('[data-nav="compare"]').hidden = few;
+  for (const id of ["f-best-row", "f-own-row"]) $(id).hidden = few;
   const steps = data.steps ?? {};
   const metrics = metricList(runs);
   const byId = new Map(metrics.map((m) => [m.id, m]));
@@ -114,7 +121,7 @@ async function start() {
   const chips = (list, key, param) => {
     const counts = new Map();
     for (const r of runs) counts.set(r[key], (counts.get(r[key]) ?? 0) + 1);
-    list.append(...[...counts].sort((a, b) => a[0].localeCompare(b[0])).map(([name, n]) => h("li", {}, h("a", { href: boardHash({ [param]: name }) }, name, h("small", {}, String(n))))));
+    list.append(...[...counts].sort((a, b) => a[0].localeCompare(b[0])).map(([name, n]) => h("li", {}, h("a", { href: boardHash({ [param]: name }), "aria-label": `${name}, ${n} ${n === 1 ? "run" : "runs"}` }, name, h("small", { "aria-hidden": "true" }, String(n))))));
   };
   chips($("browse-hw"), "hardware", "hw");
   chips($("browse-model"), "model", "model");
@@ -122,15 +129,24 @@ async function start() {
   const state = () => ({ metric: $("f-metric").value, q: $("f-q").value.trim(), hw: $("f-hw").value, model: $("f-model").value, engine: $("f-engine").value, best: $("f-best").checked, own: $("f-own").checked });
   $("controls").addEventListener("input", () => { history.replaceState(null, "", boardHash(state())); board(state()); });
   $("controls").addEventListener("submit", (e) => e.preventDefault());
+  const more = $("f-more");
+  const paintMore = () => {
+    const n = ["f-hw", "f-model", "f-engine"].filter((id) => $(id).value).length + ["f-best", "f-own"].filter((id) => $(id).checked).length;
+    more.textContent = n ? `More filters (${n} on)` : "More filters";
+  };
+  more.addEventListener("click", () => { const open = $("controls").classList.toggle("open"); more.setAttribute("aria-expanded", String(open)); });
+  $("controls").addEventListener("input", paintMore);
 
   const server = (r) => [r.engine, r.quant].filter(Boolean).join(" · ") || "not reported";
-  const who = (r) => [r.verified ? h("span", { class: "mark", title: "Run by Reclaimed Node" }, "✓ ") : null, r.by || "unknown"];
+  const name = (by) => (by === "ReclaimedNode" ? "Reclaimed Node" : by) || "unknown";
+  const who = (r) => (r.verified ? [h("span", { class: "mark", "aria-hidden": "true" }, "✓ "), h("span", { class: "sr" }, "Verified, "), name(r.by)] : [name(r.by)]);
 
   function board(s) {
     const metric = byId.get(s.metric) ?? byId.get(DEFAULT_METRIC) ?? metrics[0];
     const { rows, matched } = rank(runs, metric, s);
     const body = $("board").tBodies[0];
     body.textContent = "";
+    $("board-caption").textContent = metric ? `Leaderboard ranked by ${metric.label}` : "Leaderboard";
     $("board-metric-head").textContent = metric ? `${metric.unit.toUpperCase()}${metric.better ? ` · ${metric.better.toUpperCase()} IS BETTER` : ""}` : "RESULT";
     const top = Math.max(...rows.map((x) => Math.abs(x.value)), 0);
     rows.forEach((x, i) => {
@@ -141,13 +157,13 @@ async function start() {
       body.append(h("tr", { class: i === 0 && rows.length > 1 ? "first" : null },
         // Equal figures share a place.
         h("td", { class: "num rank" }, String(rows.findIndex((y) => y.value === x.value) + 1)),
-        h("td", {}, h("a", { class: "hw", href: `#/run/${encodeURIComponent(r.id)}` }, r.hardware)),
-        h("td", {}, r.model),
+        h("th", { scope: "row" }, h("a", { class: "hw", href: `#/run/${encodeURIComponent(r.id)}` }, r.hardware), h("small", { class: "sub" }, r.model)),
+        h("td", { class: "hide-xs" }, r.model),
         h("td", { class: "hide-s dim" }, server(r)),
         h("td", { class: "result" }, h("b", {}, fmt(x.value)), h("small", {}, metric.unit), h("span", { class: "bar" }, bar)),
         h("td", { class: "hide-s dim date" }, r.ranAt.slice(0, 10)),
         h("td", { class: "hide-s dim" }, who(r)),
-        h("td", {}, h("input", { type: "checkbox", checked: picked.includes(r.id), "aria-label": `Compare ${r.hardware}, ${r.model}`, on: { change: () => toggle(r.id) } })),
+        h("td", { class: "pick" }, h("input", { type: "checkbox", checked: picked.includes(r.id), "aria-label": `Compare ${r.hardware}, ${r.model}`, on: { change: () => toggle(r.id) } })),
       ));
     });
     const filtered = s.q || s.hw || s.model || s.engine || s.own;
@@ -158,7 +174,9 @@ async function start() {
       missing > 0 && !s.best && rows.length > 0 ? `${missing} more did not run that step. ` : "",
       filtered || s.best ? h("a", { href: boardHash({ metric: s.metric }) }, "Clear the filters") : "",
     );
-    $("board-foot").textContent = picked.length > 1 ? "" : "Tick two or more runs to compare them side by side.";
+    $("board-foot").textContent = "";
+    if (few) $("board-foot").append(`${runs.length} published ${runs.length === 1 ? "run" : "runs"} so far. `, h("a", { href: "#/add" }, "Add your rig"), " to see where it lands.");
+    else if (picked.length < 2) $("board-foot").append("Tick two or more runs to compare them side by side.");
   }
 
   function runPage(id) {
@@ -168,6 +186,7 @@ async function start() {
     $("run-sub").textContent = "";
     $("run-sub").append(`${r.steps.length} of the test set's steps, run ${r.ranAt.slice(0, 10)}, submitted by `, ...who(r), r.verified ? "" : ". Reported by the submitter, not measured again.");
     const button = $("run-compare");
+    button.hidden = few;
     const paint = () => { button.textContent = picked.includes(r.id) ? "IN THE COMPARISON ✓" : "ADD TO COMPARISON"; button.setAttribute("aria-pressed", String(picked.includes(r.id))); };
     button.onclick = () => { toggle(r.id); paint(); };
     paint();
@@ -187,6 +206,7 @@ async function start() {
     $("run-said").textContent = "";
     if (r.sentences.length) $("run-said").append(h("h2", {}, "What the tests said"), h("ul", {}, r.sentences.map((s) => h("li", {}, s.text))));
     $("run-steps").textContent = "";
+    $("run-steps-head").hidden = !r.steps.some((step) => r.metrics.some((m) => m.step === step));
     for (const step of r.steps) {
       const list = r.metrics.filter((m) => m.step === step);
       if (list.length === 0) continue;
@@ -209,6 +229,12 @@ async function start() {
     const head = $("compare").tHead;
     const body = $("compare").tBodies[0];
     head.textContent = body.textContent = "";
+    $("compare-all-row").hidden = chosen.length < 2;
+    if (few) {
+      $("compare-lede").textContent = "";
+      $("compare-lede").append("Comparing needs two runs, and only one is published so far. ", h("a", { href: "#/add" }, "Add your rig"), " and it can be the second.");
+      return;
+    }
     if (chosen.length < 2) {
       $("compare-lede").textContent = "";
       $("compare-lede").append(chosen.length === 0 ? "Nothing is picked yet. " : "One run is picked. ", "Tick two or more runs on the ", h("a", { href: "#/" }, "leaderboard"), " and come back.");
@@ -234,10 +260,11 @@ async function start() {
     if (body.rows.length === 0) body.append(h("tr", {}, h("td", { colspan: chosen.length + 1, class: "dim" }, "These runs have no step in common.")));
   }
 
-  function route() {
+  const TITLE = "LLM-Super-Bench Leaderboard | Reclaimed Node";
+  function route(e) {
     const s = readHash(location.hash);
     for (const view of ["board", "run", "compare", "add"]) $(`view-${view}`).hidden = view !== s.view;
-    for (const a of document.querySelectorAll("nav a")) a.dataset.nav === s.view ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current");
+    for (const a of document.querySelectorAll(".top nav a")) a.dataset.nav === s.view ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current");
     if (s.view === "board") {
       $("f-metric").value = byId.has(s.metric) ? s.metric : byId.has(DEFAULT_METRIC) ? DEFAULT_METRIC : (metrics[0]?.id ?? "");
       $("f-q").value = s.q;
@@ -245,12 +272,15 @@ async function start() {
       $("f-best").checked = s.best;
       $("f-own").checked = s.own;
       board(state());
-      document.title = "LLM-Super-Bench results: local AI machines, ranked by the same tests";
-    } else if (s.view === "run") { runPage(s.id); document.title = `${$("run-title").textContent} · LLM-Super-Bench results`; window.scrollTo(0, 0); }
-    else if (s.view === "compare") { compare(s); document.title = "Compare runs · LLM-Super-Bench results"; }
-    else document.title = "Add your rig · LLM-Super-Bench results";
+      paintMore();
+      document.title = TITLE;
+    } else if (s.view === "run") { runPage(s.id); document.title = `${$("run-title").textContent} · LLM-Super-Bench`; }
+    else if (s.view === "compare") { compare(s); document.title = "Compare runs · LLM-Super-Bench"; }
+    else document.title = "Add your rig · LLM-Super-Bench";
+    // A click to another view starts it at the top, with focus on its heading, as a new page would.
+    if (e) { window.scrollTo(0, 0); $(`view-${s.view}`).querySelector("h1")?.focus({ preventScroll: true }); }
   }
   savePicked();
   window.addEventListener("hashchange", route);
-  route();
+  route(null);
 }

@@ -3,57 +3,79 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>LLM-Super-Bench results: local AI machines, ranked by the same tests</title>
-  <meta name="description" content="Runs of the LLM-Super-Bench standard test set on people's own machines. Rank, filter and compare them by any figure." />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'" />
-  <!-- The two typefaces reclaimednode.com uses. Nothing else is loaded from another site. -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Oswald:wght@500;600;700&amp;display=swap" />
-  <link rel="stylesheet" href="style.css?v=2" />
+  <title>LLM-Super-Bench Leaderboard | Reclaimed Node</title>
+  <meta name="description" content="Local AI machines ranked by the same tests: runs of the LLM-Super-Bench standard test set on real hardware. Rank, filter and compare them, or add your rig." />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; font-src 'self'; script-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'" />
+  <meta name="theme-color" content="#0B0E1C" />
+  <link rel="canonical" href="https://bench.reclaimednode.com/" />
+  <link rel="icon" href="favicon.ico" sizes="48x48" />
+  <link rel="icon" href="logo-icon.png" type="image/png" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Reclaimed Node" />
+  <meta property="og:title" content="LLM-Super-Bench Leaderboard" />
+  <meta property="og:description" content="Local AI machines ranked by the same tests. Rank, filter and compare runs, or add your rig." />
+  <meta property="og:url" content="https://bench.reclaimednode.com/" />
+  <meta property="og:image" content="https://bench.reclaimednode.com/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="LLM-Super-Bench Leaderboard by Reclaimed Node" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="LLM-Super-Bench Leaderboard" />
+  <meta name="twitter:description" content="Local AI machines ranked by the same tests. Rank, filter and compare runs, or add your rig." />
+  <meta name="twitter:image" content="https://bench.reclaimednode.com/og.png" />
+  <!-- Inter and Oswald, the typefaces reclaimednode.com uses, are served from this site. Nothing is loaded from anywhere else. -->
+  <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="fonts/oswald.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="style.css?v=3" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://bench.reclaimednode.com/#site","name":"LLM-Super-Bench Leaderboard","url":"https://bench.reclaimednode.com/","publisher":{"@id":"https://www.reclaimednode.com/#org"}},{"@type":"Organization","@id":"https://www.reclaimednode.com/#org","name":"Reclaimed Node LLC","url":"https://www.reclaimednode.com/","logo":"https://bench.reclaimednode.com/logo-icon.png"},{"@type":"Dataset","name":"LLM-Super-Bench results","description":"Runs of the LLM-Super-Bench standard test set on people's own machines: speed, wait times, quality scores and long-run figures for local AI models, one run per machine and model.","url":"https://bench.reclaimednode.com/","license":"https://creativecommons.org/licenses/by/4.0/","isAccessibleForFree":true,"creator":{"@id":"https://www.reclaimednode.com/#org"},"keywords":["local AI","LLM benchmark","tokens per second","inference hardware"],"distribution":[{"@type":"DataDownload","encodingFormat":"application/json","contentUrl":"https://bench.reclaimednode.com/data.json"}],"sameAs":"https://github.com/ReclaimedNode/LLM-SUPERBENCH-RESULTS"}]}</script>
 </head>
 <body>
+  <a class="skip" href="#main">Skip to the results</a>
   <header class="top">
-    <a class="brand" href="#/">LLM-SUPER-BENCH <span>RESULTS</span></a>
+    <a class="home" href="https://www.reclaimednode.com/"><img src="logo-icon.png" width="40" height="40" alt="" /><span>RECLAIMED <b>NODE</b></span></a>
     <nav aria-label="Sections">
       <a href="#/" data-nav="board">LEADERBOARD</a>
-      <a href="#/compare" data-nav="compare">COMPARE <span id="compare-count"></span></a>
-      <a href="#/add" data-nav="add">ADD YOUR RIG</a>
+      <a href="#/compare" data-nav="compare" hidden><span>COMPARE <span id="compare-count"></span></span></a>
+      <a href="#/add" data-nav="add" class="primary"><span>ADD<span class="long"> YOUR</span> RIG</span></a>
     </nav>
   </header>
 
-  <main id="main">
-    <p class="note" id="loading">Loading the results…</p>
-
-    <section id="view-board" hidden>
-      <h1>Local AI machines, ranked by the same tests</h1>
-      <p class="lede">Every row is one run of the <a href="https://github.com/ReclaimedNode/LLM-Super-Bench/blob/main/METHODOLOGY.md">LLM-Super-Bench standard test set</a> on one machine. The steps never change, so a run from your machine lines up with everyone else's. Pick what to rank by.</p>
+  <main id="main" tabindex="-1">
+    <section id="view-board">
+      <p class="eyebrow">LLM-Super-Bench results</p>
+      <h1 tabindex="-1">Local AI machines, ranked by the same tests</h1>
+      <p class="lede">Every row is one run of the <a href="https://www.reclaimednode.com/llm-super-bench-testing-methodology">LLM-Super-Bench standard test set</a> on one machine. The steps never change, so a run from your machine lines up with everyone else's. Pick what to rank by.</p>
 
       <form class="controls" id="controls" autocomplete="off">
         <label class="wide">RANK BY
           <select id="f-metric"></select>
         </label>
-        <label>SEARCH
+        <label class="search">SEARCH
           <input type="search" id="f-q" placeholder="hardware, model, server" />
         </label>
-        <label>HARDWARE
-          <select id="f-hw"></select>
-        </label>
-        <label>MODEL
-          <select id="f-model"></select>
-        </label>
-        <label>SERVER
-          <select id="f-engine"></select>
-        </label>
-        <label class="check"><input type="checkbox" id="f-best" /> Best run only for each machine and model</label>
-        <label class="check"><input type="checkbox" id="f-own" /> Reclaimed Node's own runs only</label>
+        <button type="button" class="more" id="f-more" aria-expanded="false" aria-controls="f-extra">More filters</button>
+        <div class="extra" id="f-extra">
+          <label>HARDWARE
+            <select id="f-hw"></select>
+          </label>
+          <label>MODEL
+            <select id="f-model"></select>
+          </label>
+          <label>SERVER
+            <select id="f-engine"></select>
+          </label>
+          <label class="check" id="f-best-row"><input type="checkbox" id="f-best" /> Best run only for each machine and model</label>
+          <label class="check" id="f-own-row"><input type="checkbox" id="f-own" /> Reclaimed Node's own runs only</label>
+        </div>
       </form>
 
-      <p class="note" id="board-note" aria-live="polite"></p>
+      <p class="note board-note" id="board-note" aria-live="polite"></p>
       <div class="scroll">
         <table id="board">
-          <thead><tr><th class="num">#</th><th>HARDWARE</th><th>MODEL</th><th class="hide-s">SERVER</th><th id="board-metric-head">RESULT</th><th class="hide-s">RUN</th><th class="hide-s">BY</th><th><span class="sr">Compare</span></th></tr></thead>
-          <tbody></tbody>
+          <caption class="sr" id="board-caption">Leaderboard</caption>
+          <thead><tr><th scope="col" class="num">#</th><th scope="col">HARDWARE</th><th scope="col" class="hide-xs">MODEL</th><th scope="col" class="hide-s">SERVER</th><th scope="col" id="board-metric-head">RESULT</th><th scope="col" class="hide-s">RUN</th><th scope="col" class="hide-s">BY</th><th scope="col" class="pick"><span class="sr">Compare</span></th></tr></thead>
+          <tbody><tr class="placeholder"><td colspan="8" id="loading" role="status">Loading the results…</td></tr></tbody>
         </table>
       </div>
       <p class="note" id="board-foot"></p>
@@ -64,12 +86,12 @@
       </div>
 
       <h2>About these numbers</h2>
-      <p class="note">Each run is checked for form: that the tool wrote it, that every finished step has its result, and that nothing private is in it. <strong>The numbers are not measured again.</strong> A row is what its submitter reported. Runs marked ✓ were made by Reclaimed Node. Speeds are medians of repeated measurements with every setting fixed by the test set; the launch notes on each run's page say how its server was started.</p>
+      <p class="note">Each run is checked for form: that the tool wrote it, that every finished step has its result, and that nothing private is in it. <strong>The numbers are not measured again.</strong> A row is what its submitter reported. Runs marked ✓ were made by Reclaimed Node. Speeds are medians of repeated measurements with every setting fixed by the test set; the launch notes on each run's page say how its server was started. <a href="https://www.reclaimednode.com/llm-super-bench-testing-methodology">How the test plan works</a>.</p>
     </section>
 
     <section id="view-run" hidden>
       <p><a href="#/" id="run-back">← Leaderboard</a></p>
-      <h1 id="run-title"></h1>
+      <h1 id="run-title" tabindex="-1"></h1>
       <p class="lede" id="run-sub"></p>
       <div class="actions">
         <button type="button" id="run-compare"></button>
@@ -78,21 +100,23 @@
       </div>
       <dl class="facts" id="run-facts"></dl>
       <div id="run-said"></div>
+      <h2 id="run-steps-head">Figures by step</h2>
       <div id="run-steps"></div>
     </section>
 
     <section id="view-compare" hidden>
-      <h1>Compare runs</h1>
+      <h1 tabindex="-1">Compare runs</h1>
       <p class="lede" id="compare-lede"></p>
-      <label class="check"><input type="checkbox" id="compare-all" /> Also show figures only one of them has</label>
+      <label class="check" id="compare-all-row"><input type="checkbox" id="compare-all" /> Also show figures only one of them has</label>
       <div class="scroll"><table id="compare"><thead></thead><tbody></tbody></table></div>
     </section>
 
     <section id="view-add" hidden>
-      <h1>Add your rig</h1>
-      <p class="lede">You need <a href="https://github.com/ReclaimedNode/LLM-Super-Bench">LLM-Super-Bench</a>, a model server it can reach, and a GitHub account.</p>
+      <h1 tabindex="-1">Add your rig</h1>
+      <p class="lede">You need a model server <a href="https://github.com/ReclaimedNode/LLM-Super-Bench">LLM-Super-Bench</a> can reach, and a GitHub account to send the file. Nothing is uploaded until you send it, and the tool shows you exactly what is in it first.</p>
       <ol class="steps">
-        <li><strong>Run the standard test set</strong> on one machine: <b>RUN</b> under <b>TESTS</b> on the tool's page, or <code>bun run methodology run --machine "its name"</code>. The core steps take a few hours.</li>
+        <li><strong>Install LLM-Super-Bench.</strong> It needs <a href="https://bun.sh">Bun</a>, which runs on macOS, Linux and Windows. <a href="https://www.reclaimednode.com/llm-super-bench">Try it in five minutes</a> walks through the setup, with a mock server so you can test it with no AI hardware.</li>
+        <li><strong>Run the standard test set</strong> on one machine: <b>RUN</b> under <b>TESTS</b> on the tool's page, or <code>bun run methodology run --machine "its name"</code>. The core steps take a few hours. <a href="https://www.reclaimednode.com/llm-super-bench-testing-methodology">What each step measures</a>.</li>
         <li><strong>Make the file.</strong> Under <b>TESTS</b>, in <b>SHARE THESE RESULTS</b>, type what the machine is and press <b>PREPARE THE FILE</b>. Or <code>bun run submit --hardware "Mac Studio M3 Ultra, 512 GB"</code>. The tool shows exactly what is in the file. Addresses, host names, home folders, logins and keys are masked, and the machine's own name is replaced by the hardware name you type.</li>
         <li><strong>Send it.</strong> Open <a href="https://github.com/ReclaimedNode/LLM-SUPERBENCH-RESULTS/issues/new?template=submit.yml">the form</a>, drag the file into the box marked Results file, and submit.</li>
       </ol>
@@ -101,8 +125,15 @@
   </main>
 
   <footer class="foot">
-    <p>Data: <a href="https://github.com/ReclaimedNode/LLM-SUPERBENCH-RESULTS">LLM-SUPERBENCH-RESULTS</a>, CC BY 4.0 · Tool: <a href="https://github.com/ReclaimedNode/LLM-Super-Bench">LLM-Super-Bench</a> · <a href="https://reclaimednode.com">Reclaimed Node</a></p>
+    <nav aria-label="Reclaimed Node">
+      <a href="https://www.reclaimednode.com/">Reclaimed Node home</a>
+      <a href="https://www.reclaimednode.com/llm-super-bench">About LLM-Super-Bench</a>
+      <a href="https://www.reclaimednode.com/llm-super-bench-testing-methodology">Testing methodology</a>
+      <a href="https://www.reclaimednode.com/inventory">Hardware for sale</a>
+      <a href="https://www.reclaimednode.com/contact">Contact</a>
+    </nav>
+    <p>Results repo: <a href="https://github.com/ReclaimedNode/LLM-SUPERBENCH-RESULTS">LLM-SUPERBENCH-RESULTS</a>, CC BY 4.0 · Tool: <a href="https://github.com/ReclaimedNode/LLM-Super-Bench">LLM-Super-Bench</a> · Made by <a href="https://www.reclaimednode.com/">Reclaimed Node LLC</a>, Kansas City</p>
   </footer>
-  <script type="module" src="app.js?v=2"></script>
+  <script type="module" src="app.js?v=3"></script>
 </body>
 </html>
