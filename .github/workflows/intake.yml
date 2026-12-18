@@ -1,0 +1,46 @@
+name: intake
+
+# A results file arrives as an issue made with the form. It is checked when the issue is opened or edited, and
+# published when a maintainer adds the "accepted" label.
+#
+# Everything in an issue is someone else's text. No step below puts any of it into a command: the script reads the
+# event from the file GitHub writes, and the only values passed in are the token and names GitHub itself sets.
+
+on:
+  issues:
+    types: [opened, edited, reopened, labeled]
+
+permissions: {}
+
+jobs:
+  check:
+    if: github.event.action != 'labeled'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node .github/scripts/intake.mjs check
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  publish:
+    if: github.event.action == 'labeled' && github.event.label.name == 'accepted'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      issues: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node .github/scripts/intake.mjs accept
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

@@ -1,0 +1,22 @@
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      # No dependencies, so there is nothing to install.
+      - run: node --test test/intake.test.mjs
+      # The table must be what the script would write from the files that are here.
+      - run: node .github/scripts/intake.mjs index && git diff --exit-code -- RESULTS.md index.json

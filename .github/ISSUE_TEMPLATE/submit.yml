@@ -1,0 +1,44 @@
+name: Send your results
+description: Add a run of the LLM-Super-Bench standard test set to the public results.
+title: "Results: "
+labels: ["submission"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Make the file first: in LLM-Super-Bench, open **TESTS** on the page and press **PREPARE THE FILE** under SHARE THESE RESULTS, or run `bun run submit --hardware "..."`. It writes `submission-<time>.json` with addresses, host names, home folders, logins and keys masked, and shows you what is in it.
+
+        A script checks the file as soon as you submit, and answers here. A maintainer then looks at it before it is published.
+  - type: input
+    id: hardware
+    attributes:
+      label: Hardware
+      description: What the machine is. The file says this too; it is here so the issue can be read at a glance.
+      placeholder: Mac Studio M3 Ultra, 512 GB
+    validations:
+      required: true
+  - type: input
+    id: model
+    attributes:
+      label: Model
+      placeholder: Qwen4-32B
+    validations:
+      required: true
+  - type: textarea
+    id: file
+    attributes:
+      label: Results file
+      description: Drag the submission-<time>.json file into this box and wait for the upload to finish. One file for each issue.
+    validations:
+      required: true
+  - type: checkboxes
+    id: terms
+    attributes:
+      label: Before you submit
+      options:
+        - label: I ran these tests myself, with the tool unchanged, and the numbers are as the tool wrote them.
+          required: true
+        - label: I have looked at the file and am happy for everything in it to be public.
+          required: true
+        - label: I agree to these results being published under CC BY 4.0.
+          required: true

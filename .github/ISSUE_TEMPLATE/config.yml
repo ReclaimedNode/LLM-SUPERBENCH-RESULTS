@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: A problem with the tool, or a question about a test
+    url: https://github.com/ReclaimedNode/LLM-Super-Bench/issues
+    about: This repository only holds results. The tool and its tests are in LLM-Super-Bench.
