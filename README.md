@@ -4,7 +4,7 @@ Results of the [LLM-Super-Bench](https://github.com/ReclaimedNode/LLM-Super-Benc
 runs it. The steps of that test set are fixed and only ever added to, so a run on your machine can be set beside a run
 on anyone else's.
 
-**[Open the leaderboard](https://reclaimednode.github.io/LLM-SUPERBENCH-RESULTS/)** to rank, filter and compare runs by any figure, or [read the table](RESULTS.md).
+**[Open the leaderboard](https://bench.reclaimednode.com/)** to rank, filter and compare runs by any figure, or [read the table](RESULTS.md).
 
 ## Send your results
 
@@ -49,7 +49,7 @@ a step started, and when the launch notes are missing.
 
 ## Use the results
 
-- The [leaderboard](https://reclaimednode.github.io/LLM-SUPERBENCH-RESULTS/) ranks every run by any figure, filters by hardware, model and server, compares runs side by side, and has a page for each run. Its address carries the query, so a view can be linked. It is the `docs/` folder here, served by GitHub Pages, and reads `docs/data.json`, which is rewritten whenever a run is published.
+- The [leaderboard](https://bench.reclaimednode.com/) ranks every run by any figure, filters by hardware, model and server, compares runs side by side, and has a page for each run. Its address carries the query, so a view can be linked. It is the `docs/` folder here, served by GitHub Pages at bench.reclaimednode.com (`docs/CNAME`), and reads `docs/data.json`, which is rewritten whenever a run is published.
 - [RESULTS.md](RESULTS.md) is the table, for reading.
 - [index.json](index.json) is the same table for programs.
 - Each run's file is under `submissions/<hardware>/<model>/`. Download one and open it with **ADD ANOTHER RUN FILE** on

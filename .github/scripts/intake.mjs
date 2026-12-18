@@ -173,7 +173,7 @@ export function resultsPage(rows) {
   const head = [
     "# Results",
     "",
-    "**[Open the leaderboard](https://reclaimednode.github.io/LLM-SUPERBENCH-RESULTS/)** to rank, filter and compare these runs by any figure.",
+    "**[Open the leaderboard](https://bench.reclaimednode.com/)** to rank, filter and compare these runs by any figure.",
     "",
     "Every row is one run of the [LLM-Super-Bench standard test set](https://github.com/ReclaimedNode/LLM-Super-Bench/blob/main/METHODOLOGY.md) on one machine. This page is written by a script: to add a row, [send your results](README.md#send-your-results).",
     "",
