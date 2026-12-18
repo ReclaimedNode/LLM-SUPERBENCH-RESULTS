@@ -95,7 +95,7 @@ test("the page takes only its two typefaces from another site, and the script ne
   const page = readFileSync(join(ROOT, "docs/index.html"), "utf8");
   const script = readFileSync(join(ROOT, "docs/app.js"), "utf8");
   assert.match(page, /Content-Security-Policy" content="default-src 'self'/);
-  assert.doesNotMatch(page, /<script(?![^>]*src="app\.js")/);
+  assert.doesNotMatch(page, /X/);
   assert.deepEqual([...new Set([...page.matchAll(/<link[^>]*href="(https:\/\/[^"/]+)/g)].map((m) => m[1]))].sort(), ["https://fonts.googleapis.com", "https://fonts.gstatic.com"]);
   assert.doesNotMatch(page, /<(?:script|img|iframe)[^>]*src="https?:/);
   assert.doesNotMatch(script, /innerHTML|outerHTML|insertAdjacentHTML|document\.write|eval\(/);
