@@ -4,4 +4,8 @@ Every row is one run of the [LLM-Super-Bench standard test set](https://github.c
 
 ✓ marks runs made by Reclaimed Node. Every other row is as its submitter reported it: the file is checked for form, not measured again.
 
-No results yet. Yours can be the first.
+| Hardware | Model | Server | One user (short) | Most streams (short) | Steps | Run | By | File |
+|---|---|---|---|---|---|---|---|---|
+| Mac Studio M5 Ultra | DeepSeek-V4.1-Flash-1214 | mlx-serve | 81.9 tokens/sec | 165.1 at 16 | 12 | 2026-12-18 | ✓ ReclaimedNode (#2) | [open](submissions/mac-studio-m5-ultra/deepseek-v4-1-flash-1214/2026-12-18-2.json) |
+
+To look at a run closely, download its file and open it with ADD ANOTHER RUN FILE on the tool's results page: its charts are drawn beside your own.

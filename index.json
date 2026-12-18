@@ -1,5 +1,39 @@
 {
  "format": "llm-super-bench-results-index",
  "version": 1,
- "results": []
+ "results": [
+  {
+   "path": "submissions/mac-studio-m5-ultra/deepseek-v4-1-flash-1214/2026-12-18-2.json",
+   "hardware": "Mac Studio M5 Ultra",
+   "model": "DeepSeek-V4.1-Flash-1214",
+   "engine": "mlx-serve",
+   "quant": null,
+   "build": "vLLM",
+   "tool": "c9cdf89",
+   "ranAt": "2026-12-18T00:01:10.659Z",
+   "steps": [
+    "M01",
+    "M02",
+    "M03",
+    "M04",
+    "M05",
+    "M06",
+    "M07",
+    "M08",
+    "M09",
+    "M10",
+    "M11",
+    "M12"
+   ],
+   "headline": {
+    "speed": 81.90977037693884,
+    "unit": "tokens/sec",
+    "streams": 16,
+    "throughput": 165.13041121713755
+   },
+   "by": "ReclaimedNode",
+   "issue": 2,
+   "verified": true
+  }
+ ]
 }
