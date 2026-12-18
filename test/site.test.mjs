@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { test } from "node:test";
 import { ROOT, readAll, siteData } from "../.github/scripts/intake.mjs";
@@ -91,13 +91,18 @@ test("numbers are shown with as many places as their size needs", () => {
   assert.deepEqual([0.1834, 9.999, 81.91, 165.13, 3685.02, NaN].map(fmt), ["0.18", "10.00", "81.9", "165", "3,685", ""]);
 });
 
-test("the page takes only its two typefaces from another site, and the script never writes the data as markup", () => {
+test("the page loads nothing from another site, and the script never writes the data as markup", () => {
   const page = readFileSync(join(ROOT, "docs/index.html"), "utf8");
   const script = readFileSync(join(ROOT, "docs/app.js"), "utf8");
   assert.match(page, /Content-Security-Policy" content="default-src 'self'/);
-  assert.equal((page.match(/<script/g) ?? []).length, 1);
+  assert.doesNotMatch(page.match(/Content-Security-Policy" content="([^"]*)"/)[1], /https?:/);
+  // One script runs; the other is the page's description for search engines, which browsers never run.
+  assert.equal((page.match(/<script(?![^>]*application\/ld\+json)/g) ?? []).length, 1);
+  for (const m of page.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) JSON.parse(m[1]);
   assert.match(page, /<script type="module" src="app\.js\?v=\d+"><\/script>/);
-  assert.deepEqual([...new Set([...page.matchAll(/<link[^>]*href="(https:\/\/[^"/]+)/g)].map((m) => m[1]))].sort(), ["https://fonts.googleapis.com", "https://fonts.gstatic.com"]);
+  // The only full addresses in <link> tags are this site's own (its canonical address).
+  assert.deepEqual([...new Set([...page.matchAll(/<link[^>]*href="(https:\/\/[^"/]+)/g)].map((m) => m[1]))], ["https://bench.reclaimednode.com"]);
+  for (const f of ["fonts/inter.woff2", "fonts/oswald.woff2", "logo-icon.png", "favicon.ico", "og.png", "robots.txt", "sitemap.xml"]) assert.ok(existsSync(join(ROOT, "docs", f)), f);
   assert.doesNotMatch(page, /<(?:script|img|iframe)[^>]*src="https?:/);
   assert.doesNotMatch(script, /innerHTML|outerHTML|insertAdjacentHTML|document\.write|eval\(/);
   for (const id of [...script.matchAll(/\$\("([a-z-]+)"\)/g)].map((m) => m[1])) assert.ok(page.includes(`id="${id}"`), id);
