@@ -91,12 +91,13 @@ test("numbers are shown with as many places as their size needs", () => {
   assert.deepEqual([0.1834, 9.999, 81.91, 165.13, 3685.02, NaN].map(fmt), ["0.18", "10.00", "81.9", "165", "3,685", ""]);
 });
 
-test("the page takes nothing from another site, and the script never writes the data as markup", () => {
+test("the page takes only its two typefaces from another site, and the script never writes the data as markup", () => {
   const page = readFileSync(join(ROOT, "docs/index.html"), "utf8");
   const script = readFileSync(join(ROOT, "docs/app.js"), "utf8");
   assert.match(page, /Content-Security-Policy" content="default-src 'self'/);
   assert.doesNotMatch(page, /<script(?![^>]*src="app\.js")/);
-  assert.doesNotMatch(page, /(?:src|href)="\/\//);
+  assert.deepEqual([...new Set([...page.matchAll(/<link[^>]*href="(https:\/\/[^"/]+)/g)].map((m) => m[1]))].sort(), ["https://fonts.googleapis.com", "https://fonts.gstatic.com"]);
+  assert.doesNotMatch(page, /<(?:script|img|iframe)[^>]*src="https?:/);
   assert.doesNotMatch(script, /innerHTML|outerHTML|insertAdjacentHTML|document\.write|eval\(/);
   for (const id of [...script.matchAll(/\$\("([a-z-]+)"\)/g)].map((m) => m[1])) assert.ok(page.includes(`id="${id}"`), id);
 });
