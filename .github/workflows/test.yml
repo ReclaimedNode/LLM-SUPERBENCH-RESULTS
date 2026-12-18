@@ -17,6 +17,6 @@ jobs:
         with:
           node-version: 22
       # No dependencies, so there is nothing to install.
-      - run: node --test test/intake.test.mjs
+      - run: node --test test/intake.test.mjs test/site.test.mjs
       # The table must be what the script would write from the files that are here.
-      - run: node .github/scripts/intake.mjs index && git diff --exit-code -- RESULTS.md index.json
+      - run: node .github/scripts/intake.mjs index && git diff --exit-code -- RESULTS.md index.json docs/data.json

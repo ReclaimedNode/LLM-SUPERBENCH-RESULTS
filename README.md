@@ -4,7 +4,7 @@ Results of the [LLM-Super-Bench](https://github.com/ReclaimedNode/LLM-Super-Benc
 runs it. The steps of that test set are fixed and only ever added to, so a run on your machine can be set beside a run
 on anyone else's.
 
-**[See the results](RESULTS.md)**
+**[Open the leaderboard](https://reclaimednode.github.io/LLM-SUPERBENCH-RESULTS/)** to rank, filter and compare runs by any figure, or [read the table](RESULTS.md).
 
 ## Send your results
 
@@ -49,6 +49,7 @@ a step started, and when the launch notes are missing.
 
 ## Use the results
 
+- The [leaderboard](https://reclaimednode.github.io/LLM-SUPERBENCH-RESULTS/) ranks every run by any figure, filters by hardware, model and server, compares runs side by side, and has a page for each run. Its address carries the query, so a view can be linked. It is the `docs/` folder here, served by GitHub Pages, and reads `docs/data.json`, which is rewritten whenever a run is published.
 - [RESULTS.md](RESULTS.md) is the table, for reading.
 - [index.json](index.json) is the same table for programs.
 - Each run's file is under `submissions/<hardware>/<model>/`. Download one and open it with **ADD ANOTHER RUN FILE** on
@@ -70,4 +71,5 @@ results" with a link to this repository. The scripts under `.github/` are MIT, a
 - To take a run down, delete its file and run `node .github/scripts/intake.mjs index`, then commit.
 - `.github/scripts/submission-check.mjs` is the same file as `public/submission-check.js` in LLM-Super-Bench. Change
   one, copy it to the other: the tool uses it to say beforehand whether a file would be accepted.
-- Tests: `node --test test/intake.test.mjs`.
+- The figures the leaderboard ranks are worked out from each file by `.github/scripts/metrics.mjs`. `.github/scripts/step-names.json` is the step names from the tool's `methodology/steps.json`: add to it when the tool gains a step.
+- Tests: `node --test test/intake.test.mjs test/site.test.mjs`.

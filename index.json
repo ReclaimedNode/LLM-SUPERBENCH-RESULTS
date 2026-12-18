@@ -8,7 +8,7 @@
    "model": "DeepSeek-V4.1-Flash-1214",
    "engine": "mlx-serve",
    "quant": null,
-   "build": "vLLM",
+   "build": null,
    "tool": "c9cdf89",
    "ranAt": "2026-12-18T00:01:10.659Z",
    "steps": [

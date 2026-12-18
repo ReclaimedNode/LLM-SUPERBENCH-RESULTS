@@ -1,0 +1,74 @@
+{
+ "M01": {
+  "name": "Speed by size and streams",
+  "question": "How fast does it answer and write, from a short question to 16K, for 1 to 16 users at once?"
+ },
+ "M02": {
+  "name": "Long prompts",
+  "question": "How does it cope with 32K and 64K prompts, alone and for 4 users?"
+ },
+ "M03": {
+  "name": "The longest prompt",
+  "question": "How does it cope with 128K?"
+ },
+ "M04": {
+  "name": "Speed by kind of text",
+  "question": "How much does guessing tokens ahead help on prose, code, JSON and a copy?"
+ },
+ "M05": {
+  "name": "Agent conversation",
+  "question": "How long does an agent wait on each turn, and what is the prompt cache worth?"
+ },
+ "M06": {
+  "name": "Realistic load",
+  "question": "How long are the slowest waits when requests arrive at random?"
+ },
+ "M07": {
+  "name": "JSON output",
+  "question": "Can a program read its JSON, and are the values right?"
+ },
+ "M08": {
+  "name": "Maths",
+  "question": "Does it get grade-school maths right?"
+ },
+ "M09": {
+  "name": "Following instructions",
+  "question": "Does it do what it is told?"
+ },
+ "M10": {
+  "name": "Knowledge and reasoning",
+  "question": "Does it know things, across 14 subjects?"
+ },
+ "M11": {
+  "name": "Finding facts in long text",
+  "question": "Does it still read carefully at 8K, 32K and 128K?"
+ },
+ "M12": {
+  "name": "Half an hour of steady work",
+  "question": "Does it slow down once it is hot?"
+ },
+ "M13": {
+  "name": "What thinking is worth",
+  "question": "Does more thinking buy better answers, and at what cost?"
+ },
+ "M14": {
+  "name": "Calling tools",
+  "question": "Does it pick the right tool and use it properly, every time?"
+ },
+ "M15": {
+  "name": "Work in a terminal",
+  "question": "Can it finish real tasks as an agent?"
+ },
+ "M16": {
+  "name": "Pictures",
+  "question": "Can it answer questions about pictures?"
+ },
+ "M17": {
+  "name": "Scientific code",
+  "question": "Can it write scientific Python that passes its tests?"
+ },
+ "M18": {
+  "name": "What a router adds",
+  "question": "How much slower is the same model through a router?"
+ }
+}

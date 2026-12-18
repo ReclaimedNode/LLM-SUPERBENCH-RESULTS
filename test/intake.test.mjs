@@ -127,5 +127,5 @@ test("the pages in the repository are what the script writes from the files here
   const root = mkdtempSync(join(tmpdir(), "results-"));
   cpSync(join(ROOT, "submissions"), join(root, "submissions"), { recursive: true });
   rebuild(root);
-  for (const name of ["RESULTS.md", "index.json"]) assert.equal(readFileSync(join(root, name), "utf8"), readFileSync(join(ROOT, name), "utf8"), name);
+  for (const name of ["RESULTS.md", "index.json", "docs/data.json"]) assert.equal(readFileSync(join(root, name), "utf8"), readFileSync(join(ROOT, name), "utf8"), name);
 });

@@ -12,6 +12,7 @@ import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { metricsOf, sentencesOf } from "./metrics.mjs";
 import { MAX_BYTES, checkSubmission, slug } from "./submission-check.mjs";
 
 export const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
@@ -125,6 +126,7 @@ function* jsonFiles(dir) {
 export function readAll(root = ROOT) {
   const rows = [];
   const skipped = [];
+  const bundles = new Map();
   for (const path of jsonFiles(join(root, "submissions"))) {
     const rel = relative(root, path).split("\\").join("/");
     let bundle;
@@ -137,15 +139,41 @@ export function readAll(root = ROOT) {
     const { summary } = checkSubmission(bundle);
     if (!summary) { skipped.push(rel); continue; }
     const p = bundle.published && typeof bundle.published === "object" ? bundle.published : {};
-    rows.push({ path: rel, ...summary, by: plain(p.by, 40), issue: Number.isInteger(p.issue) ? p.issue : null, verified: p.verified === true });
+    const row = { path: rel, ...summary, by: plain(p.by, 40), issue: Number.isInteger(p.issue) ? p.issue : null, verified: p.verified === true };
+    rows.push(row);
+    bundles.set(row, bundle);
   }
   rows.sort((a, b) => a.hardware.localeCompare(b.hardware) || a.model.localeCompare(b.model) || b.ranAt.localeCompare(a.ranAt));
-  return { rows, skipped };
+  return { rows, skipped, bundles };
+}
+
+/** What the results site reads: every run with all its figures. Text here is shown by the site as text, never as markup. */
+export function siteData(rows, bundles) {
+  const steps = JSON.parse(readFileSync(join(ROOT, ".github/scripts/step-names.json"), "utf8"));
+  const cut = (v, max) => (typeof v === "string" ? v.replace(/[\u0000-\u001f\u007f]/g, " ").trim().slice(0, max) : null);
+  return {
+    format: "llm-super-bench-results-site",
+    version: 1,
+    steps,
+    runs: rows.map((r) => {
+      const b = bundles.get(r);
+      const setup = b.record.setup && typeof b.record.setup === "object" ? b.record.setup : {};
+      const whole = (v) => (Number.isInteger(v) && v > 0 ? v : null);
+      return {
+        id: r.issue ? String(r.issue) : slug(r.path), path: r.path, hardware: r.hardware, model: r.model, engine: r.engine, quant: r.quant, build: r.build, tool: r.tool, ranAt: r.ranAt,
+        by: r.by, issue: r.issue, verified: r.verified, steps: r.steps, slots: whole(setup.slots), context: whole(setup.contextPerSlot),
+        launchNotes: cut(setup.notes, 1000), notes: cut(b.notes, 500), client: cut(b.record.client, 80), toolChanged: b.record.tool?.changed === true,
+        sentences: sentencesOf(b), metrics: metricsOf(b),
+      };
+    }),
+  };
 }
 
 export function resultsPage(rows) {
   const head = [
     "# Results",
+    "",
+    "**[Open the leaderboard](https://reclaimednode.github.io/LLM-SUPERBENCH-RESULTS/)** to rank, filter and compare these runs by any figure.",
     "",
     "Every row is one run of the [LLM-Super-Bench standard test set](https://github.com/ReclaimedNode/LLM-Super-Bench/blob/main/METHODOLOGY.md) on one machine. This page is written by a script: to add a row, [send your results](README.md#send-your-results).",
     "",
@@ -166,7 +194,9 @@ export function resultsPage(rows) {
 }
 
 export function rebuild(root = ROOT) {
-  const { rows, skipped } = readAll(root);
+  const { rows, skipped, bundles } = readAll(root);
+  mkdirSync(join(root, "docs"), { recursive: true });
+  writeFileSync(join(root, "docs/data.json"), JSON.stringify(siteData(rows, bundles)) + "\n");
   writeFileSync(join(root, "RESULTS.md"), resultsPage(rows));
   writeFileSync(join(root, "index.json"), JSON.stringify({ format: "llm-super-bench-results-index", version: 1, results: rows }, null, 1) + "\n");
   return { rows: rows.length, skipped };
@@ -252,8 +282,8 @@ async function main() {
   for (let attempt = 1; filed === null; attempt++) {
     const made = file(result.bundle, result.check.summary, n, issue.user?.login ?? "", verified);
     rebuild();
-    git("add", "--", "submissions", "RESULTS.md", "index.json");
-    if (git("status", "--porcelain", "--", "submissions", "RESULTS.md", "index.json").trim() === "") { filed = made; break; }
+    git("add", "--", "submissions", "RESULTS.md", "index.json", "docs/data.json");
+    if (git("status", "--porcelain", "--", "submissions", "RESULTS.md", "index.json", "docs/data.json").trim() === "") { filed = made; break; }
     git("-c", "user.name=results-intake", "-c", "user.email=results-intake@users.noreply.github.com", "commit", "-m", `Results from issue #${n}`);
     try {
       git("push", "origin", `HEAD:${branch}`);

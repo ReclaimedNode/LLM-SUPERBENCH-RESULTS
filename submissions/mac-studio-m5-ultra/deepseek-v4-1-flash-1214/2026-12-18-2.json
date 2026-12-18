@@ -19,7 +19,7 @@
    "engine": "mlx-serve",
    "modelFile": null,
    "quant": null,
-   "build": "vLLM",
+   "build": null,
    "slots": 8,
    "contextPerSlot": 262144,
    "vision": null,
@@ -205,7 +205,7 @@
       "engine": "mlx-serve",
       "modelFile": null,
       "quant": null,
-      "build": "vLLM",
+      "build": null,
       "slots": 8,
       "contextPerSlot": 262144,
       "vision": null,
@@ -1124,7 +1124,7 @@
       "engine": "mlx-serve",
       "modelFile": null,
       "quant": null,
-      "build": "vLLM",
+      "build": null,
       "slots": 8,
       "contextPerSlot": 262144,
       "vision": null,
@@ -1410,7 +1410,7 @@
       "engine": "mlx-serve",
       "modelFile": null,
       "quant": null,
-      "build": "vLLM",
+      "build": null,
       "slots": 8,
       "contextPerSlot": 262144,
       "vision": null,
@@ -1503,7 +1503,7 @@
       "engine": "mlx-serve",
       "modelFile": null,
       "quant": null,
-      "build": "vLLM",
+      "build": null,
       "slots": 8,
       "contextPerSlot": 262144,
       "vision": null,
@@ -2051,7 +2051,7 @@
       "engine": "mlx-serve",
       "modelFile": null,
       "quant": null,
-      "build": "vLLM",
+      "build": null,
       "slots": 8,
       "contextPerSlot": 262144,
       "vision": null,
@@ -3082,7 +3082,7 @@
       "engine": "mlx-serve",
       "modelFile": null,
       "quant": null,
-      "build": "vLLM",
+      "build": null,
       "slots": 8,
       "contextPerSlot": 262144,
       "vision": null,
@@ -5213,7 +5213,7 @@
       "engine": "mlx-serve",
       "modelFile": null,
       "quant": null,
-      "build": "vLLM",
+      "build": null,
       "slots": 8,
       "contextPerSlot": 262144,
       "vision": null,
@@ -5438,7 +5438,7 @@
       "speed": 142.42629439265184,
       "unit": "tokens/sec",
       "error": null,
-      "reply": "{\"order_id\":24893,\"customer\":\"Elena Novák\",\"priority\":\"normal\",\"items\":[{\"name\":\"desk lamp\",\"quantity\":2}],\"total_usd\":2045.57,\"delivery_date\":\"2027-11-14\",\"gate_code\":\"1550\"}"
+      "reply": "{\"order_id\":24893,\"customer\":\"Elena Nov\u00e1k\",\"priority\":\"normal\",\"items\":[{\"name\":\"desk lamp\",\"quantity\":2}],\"total_usd\":2045.57,\"delivery_date\":\"2027-11-14\",\"gate_code\":\"1550\"}"
      },
      {
       "laneId": "lane-1",
@@ -5453,7 +5453,7 @@
       "speed": 66.95697016185966,
       "unit": "tokens/sec",
       "error": null,
-      "reply": "{\"order_id\":24893,\"customer\":\"Elena Novák\",\"priority\":\"normal\",\"items\":[{\"name\":\"desk lamp\",\"quantity\":2}],\"total_usd\":2045.57,\"delivery_date\":\"2027-11-14\",\"gate_code\":\"1550\"}"
+      "reply": "{\"order_id\":24893,\"customer\":\"Elena Nov\u00e1k\",\"priority\":\"normal\",\"items\":[{\"name\":\"desk lamp\",\"quantity\":2}],\"total_usd\":2045.57,\"delivery_date\":\"2027-11-14\",\"gate_code\":\"1550\"}"
      },
      {
       "laneId": "lane-1",
@@ -5588,7 +5588,7 @@
       "speed": 65.27588465419271,
       "unit": "tokens/sec",
       "error": null,
-      "reply": "{\"order_id\":47438,\"customer\":\"Femi Adé\",\"priority\":\"low\",\"items\":[{\"name\":\"3/8\\\" bolt pack\",\"quantity\":10}],\"total_usd\":1825.75,\"delivery_date\":\"2027-02-13\",\"gate_code\":null}"
+      "reply": "{\"order_id\":47438,\"customer\":\"Femi Ad\u00e9\",\"priority\":\"low\",\"items\":[{\"name\":\"3/8\\\" bolt pack\",\"quantity\":10}],\"total_usd\":1825.75,\"delivery_date\":\"2027-02-13\",\"gate_code\":null}"
      },
      {
       "laneId": "lane-1",
@@ -5603,7 +5603,7 @@
       "speed": 132.0170413862237,
       "unit": "tokens/sec",
       "error": null,
-      "reply": "{\"order_id\":47438,\"customer\":\"Femi Adé\",\"priority\":\"low\",\"items\":[{\"name\":\"3/8\\\" bolt pack\",\"quantity\":10}],\"total_usd\":1825.75,\"delivery_date\":\"2027-02-13\",\"gate_code\":null}"
+      "reply": "{\"order_id\":47438,\"customer\":\"Femi Ad\u00e9\",\"priority\":\"low\",\"items\":[{\"name\":\"3/8\\\" bolt pack\",\"quantity\":10}],\"total_usd\":1825.75,\"delivery_date\":\"2027-02-13\",\"gate_code\":null}"
      },
      {
       "laneId": "lane-1",
@@ -5648,7 +5648,7 @@
       "speed": 65.9937965831212,
       "unit": "tokens/sec",
       "error": null,
-      "reply": "{\"order_id\":30596,\"customer\":\"Femi Adé\",\"priority\":\"low\",\"items\":[{\"name\":\"desk lamp\",\"quantity\":6},{\"name\":\"network switch\",\"quantity\":3}],\"total_usd\":1016.21,\"delivery_date\":\"2027-07-22\",\"gate_code\":\"3958\"}"
+      "reply": "{\"order_id\":30596,\"customer\":\"Femi Ad\u00e9\",\"priority\":\"low\",\"items\":[{\"name\":\"desk lamp\",\"quantity\":6},{\"name\":\"network switch\",\"quantity\":3}],\"total_usd\":1016.21,\"delivery_date\":\"2027-07-22\",\"gate_code\":\"3958\"}"
      },
      {
       "laneId": "lane-1",
@@ -5663,7 +5663,7 @@
       "speed": 134.26040823301096,
       "unit": "tokens/sec",
       "error": null,
-      "reply": "{\"order_id\":30596,\"customer\":\"Femi Adé\",\"priority\":\"low\",\"items\":[{\"name\":\"desk lamp\",\"quantity\":6},{\"name\":\"network switch\",\"quantity\":3}],\"total_usd\":1016.21,\"delivery_date\":\"2027-07-22\",\"gate_code\":\"3958\"}"
+      "reply": "{\"order_id\":30596,\"customer\":\"Femi Ad\u00e9\",\"priority\":\"low\",\"items\":[{\"name\":\"desk lamp\",\"quantity\":6},{\"name\":\"network switch\",\"quantity\":3}],\"total_usd\":1016.21,\"delivery_date\":\"2027-07-22\",\"gate_code\":\"3958\"}"
      },
      {
       "laneId": "lane-1",
@@ -5828,7 +5828,7 @@
       "speed": 66.0017090968882,
       "unit": "tokens/sec",
       "error": null,
-      "reply": "{\"order_id\":76876,\"customer\":\"Femi Adé\",\"priority\":\"urgent\",\"items\":[{\"name\":\"drive caddy\",\"quantity\":4}],\"total_usd\":1632.41,\"delivery_date\":\"2027-08-10\",\"gate_code\":null}"
+      "reply": "{\"order_id\":76876,\"customer\":\"Femi Ad\u00e9\",\"priority\":\"urgent\",\"items\":[{\"name\":\"drive caddy\",\"quantity\":4}],\"total_usd\":1632.41,\"delivery_date\":\"2027-08-10\",\"gate_code\":null}"
      },
      {
       "laneId": "lane-1",
@@ -5843,7 +5843,7 @@
       "speed": 133.050736680921,
       "unit": "tokens/sec",
       "error": null,
-      "reply": "{\"order_id\":76876,\"customer\":\"Femi Adé\",\"priority\":\"urgent\",\"items\":[{\"name\":\"drive caddy\",\"quantity\":4}],\"total_usd\":1632.41,\"delivery_date\":\"2027-08-10\",\"gate_code\":null}"
+      "reply": "{\"order_id\":76876,\"customer\":\"Femi Ad\u00e9\",\"priority\":\"urgent\",\"items\":[{\"name\":\"drive caddy\",\"quantity\":4}],\"total_usd\":1632.41,\"delivery_date\":\"2027-08-10\",\"gate_code\":null}"
      },
      {
       "laneId": "lane-1",
@@ -6128,7 +6128,7 @@
       "speed": 66.20196283727354,
       "unit": "tokens/sec",
       "error": null,
-      "reply": "{\"order_id\":57725,\"customer\":\"Elena Novák\",\"priority\":\"normal\",\"items\":[{\"name\":\"desk lamp\",\"quantity\":6},{\"name\":\"24\\\" monitor\",\"quantity\":11}],\"total_usd\":330.38,\"delivery_date\":\"2027-08-28\",\"gate_code\":null}"
+      "reply": "{\"order_id\":57725,\"customer\":\"Elena Nov\u00e1k\",\"priority\":\"normal\",\"items\":[{\"name\":\"desk lamp\",\"quantity\":6},{\"name\":\"24\\\" monitor\",\"quantity\":11}],\"total_usd\":330.38,\"delivery_date\":\"2027-08-28\",\"gate_code\":null}"
      },
      {
       "laneId": "lane-1",
@@ -6143,7 +6143,7 @@
       "speed": 138.8785026760819,
       "unit": "tokens/sec",
       "error": null,
-      "reply": "{\"order_id\":57725,\"customer\":\"Elena Novák\",\"priority\":\"normal\",\"items\":[{\"name\":\"desk lamp\",\"quantity\":6},{\"name\":\"24\\\" monitor\",\"quantity\":11}],\"total_usd\":330.38,\"delivery_date\":\"2027-08-28\",\"gate_code\":null}"
+      "reply": "{\"order_id\":57725,\"customer\":\"Elena Nov\u00e1k\",\"priority\":\"normal\",\"items\":[{\"name\":\"desk lamp\",\"quantity\":6},{\"name\":\"24\\\" monitor\",\"quantity\":11}],\"total_usd\":330.38,\"delivery_date\":\"2027-08-28\",\"gate_code\":null}"
      },
      {
       "laneId": "lane-1",
@@ -6278,7 +6278,7 @@
       "speed": 130.72803258396212,
       "unit": "tokens/sec",
       "error": null,
-      "reply": "{\"order_id\":82736,\"customer\":\"Femi Adé\",\"priority\":\"low\",\"items\":[{\"name\":\"label roll\",\"quantity\":11},{\"name\":\"steel shelf\",\"quantity\":10}],\"total_usd\":854.48,\"delivery_date\":\"2027-12-16\",\"gate_code\":null}"
+      "reply": "{\"order_id\":82736,\"customer\":\"Femi Ad\u00e9\",\"priority\":\"low\",\"items\":[{\"name\":\"label roll\",\"quantity\":11},{\"name\":\"steel shelf\",\"quantity\":10}],\"total_usd\":854.48,\"delivery_date\":\"2027-12-16\",\"gate_code\":null}"
      },
      {
       "laneId": "lane-1",
@@ -6293,7 +6293,7 @@
       "speed": 66.75295877274687,
       "unit": "tokens/sec",
       "error": null,
-      "reply": "{\"order_id\":82736,\"customer\":\"Femi Adé\",\"priority\":\"low\",\"items\":[{\"name\":\"label roll\",\"quantity\":11},{\"name\":\"steel shelf\",\"quantity\":10}],\"total_usd\":854.48,\"delivery_date\":\"2027-12-16\",\"gate_code\":null}"
+      "reply": "{\"order_id\":82736,\"customer\":\"Femi Ad\u00e9\",\"priority\":\"low\",\"items\":[{\"name\":\"label roll\",\"quantity\":11},{\"name\":\"steel shelf\",\"quantity\":10}],\"total_usd\":854.48,\"delivery_date\":\"2027-12-16\",\"gate_code\":null}"
      },
      {
       "laneId": "lane-1",
@@ -6368,7 +6368,7 @@
       "speed": 65.90328692643546,
       "unit": "tokens/sec",
       "error": null,
-      "reply": "{\"order_id\":89869,\"customer\":\"Elena Novák\",\"priority\":\"urgent\",\"items\":[{\"name\":\"24\\\" monitor\",\"quantity\":11},{\"name\":\"steel shelf\",\"quantity\":10},{\"name\":\"3/8\\\" bolt pack\",\"quantity\":3}],\"total_usd\":278.30,\"delivery_date\":\"2027-12-13\",\"gate_code\":\"1874\"}"
+      "reply": "{\"order_id\":89869,\"customer\":\"Elena Nov\u00e1k\",\"priority\":\"urgent\",\"items\":[{\"name\":\"24\\\" monitor\",\"quantity\":11},{\"name\":\"steel shelf\",\"quantity\":10},{\"name\":\"3/8\\\" bolt pack\",\"quantity\":3}],\"total_usd\":278.30,\"delivery_date\":\"2027-12-13\",\"gate_code\":\"1874\"}"
      },
      {
       "laneId": "lane-1",
@@ -6383,7 +6383,7 @@
       "speed": 140.50987520966706,
       "unit": "tokens/sec",
       "error": null,
-      "reply": "{\"order_id\":89869,\"customer\":\"Elena Novák\",\"priority\":\"urgent\",\"items\":[{\"name\":\"24\\\" monitor\",\"quantity\":11},{\"name\":\"steel shelf\",\"quantity\":10},{\"name\":\"3/8\\\" bolt pack\",\"quantity\":3}],\"total_usd\":278.30,\"delivery_date\":\"2027-12-13\",\"gate_code\":\"1874\"}"
+      "reply": "{\"order_id\":89869,\"customer\":\"Elena Nov\u00e1k\",\"priority\":\"urgent\",\"items\":[{\"name\":\"24\\\" monitor\",\"quantity\":11},{\"name\":\"steel shelf\",\"quantity\":10},{\"name\":\"3/8\\\" bolt pack\",\"quantity\":3}],\"total_usd\":278.30,\"delivery_date\":\"2027-12-13\",\"gate_code\":\"1874\"}"
      },
      {
       "laneId": "lane-1",
@@ -6488,7 +6488,7 @@
       "speed": 65.8283323338849,
       "unit": "tokens/sec",
       "error": null,
-      "reply": "{\"order_id\":84822,\"customer\":\"Elena Novák\",\"priority\":\"normal\",\"items\":[{\"name\":\"label roll\",\"quantity\":2},{\"name\":\"power cable\",\"quantity\":2},{\"name\":\"24\\\" monitor\",\"quantity\":4}],\"total_usd\":271.87,\"delivery_date\":\"2027-03-15\",\"gate_code\":null}"
+      "reply": "{\"order_id\":84822,\"customer\":\"Elena Nov\u00e1k\",\"priority\":\"normal\",\"items\":[{\"name\":\"label roll\",\"quantity\":2},{\"name\":\"power cable\",\"quantity\":2},{\"name\":\"24\\\" monitor\",\"quantity\":4}],\"total_usd\":271.87,\"delivery_date\":\"2027-03-15\",\"gate_code\":null}"
      },
      {
       "laneId": "lane-1",
@@ -6503,7 +6503,7 @@
       "speed": 136.59003903107143,
       "unit": "tokens/sec",
       "error": null,
-      "reply": "{\"order_id\":84822,\"customer\":\"Elena Novák\",\"priority\":\"normal\",\"items\":[{\"name\":\"label roll\",\"quantity\":2},{\"name\":\"power cable\",\"quantity\":2},{\"name\":\"24\\\" monitor\",\"quantity\":4}],\"total_usd\":271.87,\"delivery_date\":\"2027-03-15\",\"gate_code\":null}"
+      "reply": "{\"order_id\":84822,\"customer\":\"Elena Nov\u00e1k\",\"priority\":\"normal\",\"items\":[{\"name\":\"label roll\",\"quantity\":2},{\"name\":\"power cable\",\"quantity\":2},{\"name\":\"24\\\" monitor\",\"quantity\":4}],\"total_usd\":271.87,\"delivery_date\":\"2027-03-15\",\"gate_code\":null}"
      },
      {
       "laneId": "lane-1",
@@ -6668,7 +6668,7 @@
       "speed": 66.20330937498149,
       "unit": "tokens/sec",
       "error": null,
-      "reply": "{\"order_id\":27896,\"customer\":\"Femi Adé\",\"priority\":\"low\",\"items\":[{\"name\":\"desk lamp\",\"quantity\":9},{\"name\":\"drive caddy\",\"quantity\":10}],\"total_usd\":2420.86,\"delivery_date\":\"2027-01-18\",\"gate_code\":\"7731\"}"
+      "reply": "{\"order_id\":27896,\"customer\":\"Femi Ad\u00e9\",\"priority\":\"low\",\"items\":[{\"name\":\"desk lamp\",\"quantity\":9},{\"name\":\"drive caddy\",\"quantity\":10}],\"total_usd\":2420.86,\"delivery_date\":\"2027-01-18\",\"gate_code\":\"7731\"}"
      },
      {
       "laneId": "lane-1",
@@ -6683,7 +6683,7 @@
       "speed": 129.2485642799408,
       "unit": "tokens/sec",
       "error": null,
-      "reply": "{\"order_id\":27896,\"customer\":\"Femi Adé\",\"priority\":\"low\",\"items\":[{\"name\":\"desk lamp\",\"quantity\":9},{\"name\":\"drive caddy\",\"quantity\":10}],\"total_usd\":2420.86,\"delivery_date\":\"2027-01-18\",\"gate_code\":\"7731\"}"
+      "reply": "{\"order_id\":27896,\"customer\":\"Femi Ad\u00e9\",\"priority\":\"low\",\"items\":[{\"name\":\"desk lamp\",\"quantity\":9},{\"name\":\"drive caddy\",\"quantity\":10}],\"total_usd\":2420.86,\"delivery_date\":\"2027-01-18\",\"gate_code\":\"7731\"}"
      },
      {
       "laneId": "lane-1",
@@ -6818,7 +6818,7 @@
       "speed": 133.8659924920302,
       "unit": "tokens/sec",
       "error": null,
-      "reply": "{\"order_id\":68072,\"customer\":\"Femi Adé\",\"priority\":\"normal\",\"items\":[{\"name\":\"desk lamp\",\"quantity\":6},{\"name\":\"3/8\\\" bolt pack\",\"quantity\":8}],\"total_usd\":1405.54,\"delivery_date\":\"2027-07-18\",\"gate_code\":\"7851\"}"
+      "reply": "{\"order_id\":68072,\"customer\":\"Femi Ad\u00e9\",\"priority\":\"normal\",\"items\":[{\"name\":\"desk lamp\",\"quantity\":6},{\"name\":\"3/8\\\" bolt pack\",\"quantity\":8}],\"total_usd\":1405.54,\"delivery_date\":\"2027-07-18\",\"gate_code\":\"7851\"}"
      },
      {
       "laneId": "lane-1",
@@ -6833,7 +6833,7 @@
       "speed": 65.22020671078658,
       "unit": "tokens/sec",
       "error": null,
-      "reply": "{\"order_id\":68072,\"customer\":\"Femi Adé\",\"priority\":\"normal\",\"items\":[{\"name\":\"desk lamp\",\"quantity\":6},{\"name\":\"3/8\\\" bolt pack\",\"quantity\":8}],\"total_usd\":1405.54,\"delivery_date\":\"2027-07-18\",\"gate_code\":\"7851\"}"
+      "reply": "{\"order_id\":68072,\"customer\":\"Femi Ad\u00e9\",\"priority\":\"normal\",\"items\":[{\"name\":\"desk lamp\",\"quantity\":6},{\"name\":\"3/8\\\" bolt pack\",\"quantity\":8}],\"total_usd\":1405.54,\"delivery_date\":\"2027-07-18\",\"gate_code\":\"7851\"}"
      },
      {
       "laneId": "lane-1",
@@ -6899,7 +6899,7 @@
       "engine": "mlx-serve",
       "modelFile": null,
       "quant": null,
-      "build": "vLLM",
+      "build": null,
       "slots": 8,
       "contextPerSlot": 262144,
       "vision": null,
@@ -10571,7 +10571,7 @@
       "engine": "mlx-serve",
       "modelFile": null,
       "quant": null,
-      "build": "vLLM",
+      "build": null,
       "slots": 8,
       "contextPerSlot": 262144,
       "vision": null,
@@ -14909,7 +14909,7 @@
       "engine": "mlx-serve",
       "modelFile": null,
       "quant": null,
-      "build": "vLLM",
+      "build": null,
       "slots": 8,
       "contextPerSlot": 262144,
       "vision": null,
@@ -20438,7 +20438,7 @@
       "engine": "mlx-serve",
       "modelFile": null,
       "quant": null,
-      "build": "vLLM",
+      "build": null,
       "slots": 8,
       "contextPerSlot": 262144,
       "vision": null,
@@ -20917,7 +20917,7 @@
       "engine": "mlx-serve",
       "modelFile": null,
       "quant": null,
-      "build": "vLLM",
+      "build": null,
       "slots": 8,
       "contextPerSlot": 262144,
       "vision": null,
