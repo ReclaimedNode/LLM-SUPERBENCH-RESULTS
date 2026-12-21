@@ -59,6 +59,9 @@ export function metricList(runs) {
 
 const valueOf = (run, id) => run.metrics.find((m) => m.id === id)?.value ?? null;
 
+/** The name a model is listed under, given that name or a spelling it was submitted with, so older links keep working. */
+export const listedModel = (runs, name) => (runs.some((r) => r.model === name) ? name : runs.find((r) => r.submittedModel === name)?.model ?? name);
+
 /** The runs that pass the filters and have the figure, best first. Figures with no better direction sort high to low. */
 export function rank(runs, metric, s) {
   const words = s.q.toLowerCase().split(/\s+/).filter(Boolean);
@@ -67,7 +70,7 @@ export function rank(runs, metric, s) {
     if (s.model && r.model !== s.model) return false;
     if (s.engine && (r.engine ?? "") !== s.engine) return false;
     if (s.own && !r.verified) return false;
-    const hay = `${r.hardware} ${r.model} ${r.engine ?? ""} ${r.quant ?? ""} ${r.by ?? ""}`.toLowerCase();
+    const hay = `${r.hardware} ${r.model} ${r.submittedModel ?? ""} ${r.engine ?? ""} ${r.quant ?? ""} ${r.by ?? ""}`.toLowerCase();
     return words.every((w) => hay.includes(w));
   });
   const lower = metric?.better === "lower";
@@ -196,6 +199,7 @@ async function start() {
     const facts = [
       ["SERVER", [r.engine, r.build, r.quant].filter(Boolean).join(" · ") || "not reported"],
       ["AT ONCE", r.slots ? `${r.slots} request${r.slots === 1 ? "" : "s"}${r.context ? `, ${r.context.toLocaleString("en-US")} tokens of context each` : ""}` : null],
+      ["SUBMITTED AS", r.submittedModel],
       ["LAUNCH NOTES", r.launchNotes, "mono"],
       ["SUBMITTER'S NOTES", r.notes],
       ["TEST RAN FROM", r.client],
@@ -268,7 +272,7 @@ async function start() {
     if (s.view === "board") {
       $("f-metric").value = byId.has(s.metric) ? s.metric : byId.has(DEFAULT_METRIC) ? DEFAULT_METRIC : (metrics[0]?.id ?? "");
       $("f-q").value = s.q;
-      for (const [id, v] of [["f-hw", s.hw], ["f-model", s.model], ["f-engine", s.engine]]) $(id).value = [...$(id).options].some((o) => o.value === v) ? v : "";
+      for (const [id, v] of [["f-hw", s.hw], ["f-model", listedModel(runs, s.model)], ["f-engine", s.engine]]) $(id).value = [...$(id).options].some((o) => o.value === v) ? v : "";
       $("f-best").checked = s.best;
       $("f-own").checked = s.own;
       board(state());

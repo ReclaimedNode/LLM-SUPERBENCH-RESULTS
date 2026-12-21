@@ -38,7 +38,7 @@
   {
    "path": "submissions/nvidia-dgx-spark-128-gb/deepseek-v4-1-flash-1214/2026-12-21-5.json",
    "hardware": "NVIDIA DGX Spark, 128 GB",
-   "model": "DeepSeek V4.1 Flash 1214",
+   "model": "DeepSeek-V4.1-Flash-1214",
    "engine": "TensorFold",
    "quant": null,
    "build": "Ollama 1.4.2",
@@ -66,7 +66,8 @@
    },
    "by": "ReclaimedNode",
    "issue": 5,
-   "verified": true
+   "verified": true,
+   "submittedModel": "DeepSeek V4.1 Flash 1214"
   },
   {
    "path": "submissions/nvidia-dgx-spark-128-gb/qwen4-35b-a3b-uncensored/2026-12-21-4.json",

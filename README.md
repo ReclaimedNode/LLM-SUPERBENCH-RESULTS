@@ -47,6 +47,13 @@ Node are marked with a ✓.
 The reviewer is told when a run was made with a changed copy of the tool, when the server was busy with other work as
 a step started, and when the launch notes are missing.
 
+### How model names are listed
+
+Names that differ only in capitals, spaces, dashes or underscores are listed as one model, under the spelling published
+first. Dots and every word count, so versions and variants stay apart. A run's own file is never changed, and `index.json`
+and the run's page give the name it was submitted with where that differs. The same name does not mean the same weights:
+the quantization and the launch notes say what was run.
+
 ## Use the results
 
 - The [leaderboard](https://bench.reclaimednode.com/) ranks every run by any figure, filters by hardware, model and server, compares runs side by side, and has a page for each run. Its address carries the query, so a view can be linked. It is the `docs/` folder here, served by GitHub Pages at bench.reclaimednode.com (`docs/CNAME`), and reads `docs/data.json`, which is rewritten whenever a run is published.

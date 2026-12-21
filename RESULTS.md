@@ -9,7 +9,7 @@ Every row is one run of the [LLM-Super-Bench standard test set](https://github.c
 | Hardware | Model | Server | One user (short) | Most streams (short) | Steps | Run | By | File |
 |---|---|---|---|---|---|---|---|---|
 | Mac Studio M5 Ultra | DeepSeek-V4.1-Flash-1214 | mlx-serve | 81.9 tokens/sec | 165.1 at 16 | 12 | 2026-12-18 | ✓ ReclaimedNode (#2) | [open](submissions/mac-studio-m5-ultra/deepseek-v4-1-flash-1214/2026-12-18-2.json) |
-| NVIDIA DGX Spark, 128 GB | DeepSeek V4.1 Flash 1214 | TensorFold | 69.4 tokens/sec | 111.8 at 16 | 12 | 2026-12-21 | ✓ ReclaimedNode (#5) | [open](submissions/nvidia-dgx-spark-128-gb/deepseek-v4-1-flash-1214/2026-12-21-5.json) |
+| NVIDIA DGX Spark, 128 GB | DeepSeek-V4.1-Flash-1214 | TensorFold | 69.4 tokens/sec | 111.8 at 16 | 12 | 2026-12-21 | ✓ ReclaimedNode (#5) | [open](submissions/nvidia-dgx-spark-128-gb/deepseek-v4-1-flash-1214/2026-12-21-5.json) |
 | NVIDIA DGX Spark, 128 GB | Qwen4-35B-A3B Uncensored | Infernix | 91.8 tokens/sec | 219.8 at 16 | 12 | 2026-12-21 | ✓ ReclaimedNode (#4) | [open](submissions/nvidia-dgx-spark-128-gb/qwen4-35b-a3b-uncensored/2026-12-21-4.json) |
 
 To look at a run closely, download its file and open it with ADD ANOTHER RUN FILE on the tool's results page: its charts are drawn beside your own.

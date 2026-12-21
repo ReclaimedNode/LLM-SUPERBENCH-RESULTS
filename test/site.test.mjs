@@ -4,7 +4,7 @@ import { join } from "node:path";
 import { test } from "node:test";
 import { ROOT, readAll, siteData } from "../.github/scripts/intake.mjs";
 import { metricsOf, sentencesOf } from "../.github/scripts/metrics.mjs";
-import { boardHash, fmt, metricList, rank, readHash } from "../docs/app.js";
+import { boardHash, fmt, listedModel, metricList, rank, readHash } from "../docs/app.js";
 
 const fixture = () => JSON.parse(readFileSync(join(ROOT, "test/fixtures/submission.json"), "utf8"));
 
@@ -106,4 +106,15 @@ test("the page loads nothing from another site, and the script never writes the 
   assert.doesNotMatch(page, /<(?:script|img|iframe)[^>]*src="https?:/);
   assert.doesNotMatch(script, /innerHTML|outerHTML|insertAdjacentHTML|document\.write|eval\(/);
   for (const id of [...script.matchAll(/\$\("([a-z-]+)"\)/g)].map((m) => m[1])) assert.ok(page.includes(`id="${id}"`), id);
+});
+
+test("a run is found by the name it was submitted with, and a link that filters by that name still works", () => {
+  const list = [{ ...runs[0], model: "Deep-Seek" }, { ...runs[2], model: "Deep-Seek", submittedModel: "Deep Seek" }];
+  const metric = metricList(list).find((m) => m.id === "s");
+  assert.deepEqual(rank(list, metric, { ...none, q: "deep seek" }).rows.map((x) => x.run.id), ["1", "3"]);
+  assert.deepEqual(rank([list[1]], metric, { ...none, q: "Deep Seek" }).rows.length, 1);
+  assert.equal(listedModel(list, "Deep Seek"), "Deep-Seek");
+  assert.equal(listedModel(list, "Deep-Seek"), "Deep-Seek");
+  assert.equal(listedModel(list, ""), "");
+  assert.deepEqual(rank(list, metric, { ...none, model: "Deep-Seek" }).rows.length, 2);
 });

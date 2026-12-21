@@ -122,6 +122,21 @@ function* jsonFiles(dir) {
   }
 }
 
+/** What two spellings of one model name share: case, and spaces, dashes and underscores, are ignored. Dots count, so 3.5 is never 3-5, and so does every word. */
+export const modelKey = (name) => String(name ?? "").normalize("NFKC").trim().toLowerCase().replace(/[\s_\p{Pd}]+/gu, "-");
+
+/** Gives every spelling of a model the one published first, in the tables only. The filed submissions are not touched. */
+export function normalizeModels(rows) {
+  const first = new Map();
+  const order = (r) => r.issue ?? Infinity;
+  for (const r of [...rows].sort((a, b) => order(a) - order(b) || a.ranAt.localeCompare(b.ranAt))) if (!first.has(modelKey(r.model))) first.set(modelKey(r.model), r.model);
+  for (const r of rows) {
+    const name = first.get(modelKey(r.model));
+    if (name !== r.model) { r.submittedModel = r.model; r.model = name; }
+  }
+  return rows;
+}
+
 /** Every filed submission, read and checked again, as rows for the table. A file that no longer passes is left out and named. */
 export function readAll(root = ROOT) {
   const rows = [];
@@ -143,6 +158,7 @@ export function readAll(root = ROOT) {
     rows.push(row);
     bundles.set(row, bundle);
   }
+  normalizeModels(rows);
   rows.sort((a, b) => a.hardware.localeCompare(b.hardware) || a.model.localeCompare(b.model) || b.ranAt.localeCompare(a.ranAt));
   return { rows, skipped, bundles };
 }
@@ -160,7 +176,7 @@ export function siteData(rows, bundles) {
       const setup = b.record.setup && typeof b.record.setup === "object" ? b.record.setup : {};
       const whole = (v) => (Number.isInteger(v) && v > 0 ? v : null);
       return {
-        id: r.issue ? String(r.issue) : slug(r.path), path: r.path, hardware: r.hardware, model: r.model, engine: r.engine, quant: r.quant, build: r.build, tool: r.tool, ranAt: r.ranAt,
+        id: r.issue ? String(r.issue) : slug(r.path), path: r.path, hardware: r.hardware, model: r.model, ...(r.submittedModel ? { submittedModel: cut(r.submittedModel, 120) } : {}), engine: r.engine, quant: r.quant, build: r.build, tool: r.tool, ranAt: r.ranAt,
         by: r.by, issue: r.issue, verified: r.verified, steps: r.steps, slots: whole(setup.slots), context: whole(setup.contextPerSlot),
         launchNotes: cut(setup.notes, 1000), notes: cut(b.notes, 500), client: cut(b.record.client, 80), toolChanged: b.record.tool?.changed === true,
         sentences: sentencesOf(b), metrics: metricsOf(b),

@@ -129,3 +129,13 @@ test("the pages in the repository are what the script writes from the files here
   rebuild(root);
   for (const name of ["RESULTS.md", "index.json", "docs/data.json"]) assert.equal(readFileSync(join(root, name), "utf8"), readFileSync(join(ROOT, name), "utf8"), name);
 });
+
+test("spellings of one model are listed under the name published first, and different models stay apart", async () => {
+  const { modelKey, normalizeModels } = await import("../.github/scripts/intake.mjs");
+  const row = (model, issue) => ({ model, issue, ranAt: "2026-01-01" });
+  const rows = normalizeModels([row("DeepSeek V4.1 Flash 1214", 5), row("DeepSeek-V4.1-Flash-1214", 2), row("deepseek_v4.1_flash_1214", 9)]);
+  assert.deepEqual(rows.map((r) => r.model), Array(3).fill("DeepSeek-V4.1-Flash-1214"));
+  assert.equal(rows[0].submittedModel, "DeepSeek V4.1 Flash 1214");
+  assert.equal(rows[1].submittedModel, undefined);
+  for (const [a, b] of [["Qwen3.5-35B", "Qwen3-5-35B"], ["Qwen4-35B-A3B", "Qwen4-35B-A3B Uncensored"], ["DeepSeek-V4.1-Flash-1017", "DeepSeek-V4.1-Flash-1214"], ["Qwen4-35B 4-bit", "Qwen4-35B 8-bit"]]) assert.notEqual(modelKey(a), modelKey(b));
+});
