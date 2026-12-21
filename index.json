@@ -34,6 +34,39 @@
    "by": "ReclaimedNode",
    "issue": 2,
    "verified": true
+  },
+  {
+   "path": "submissions/nvidia-dgx-spark-128-gb/qwen4-35b-a3b-uncensored/2026-12-21-4.json",
+   "hardware": "NVIDIA DGX Spark, 128 GB",
+   "model": "Qwen4-35B-A3B Uncensored",
+   "engine": "Infernix",
+   "quant": null,
+   "build": null,
+   "tool": "688915e",
+   "ranAt": "2026-12-21T06:42:27.535Z",
+   "steps": [
+    "M01",
+    "M02",
+    "M03",
+    "M04",
+    "M05",
+    "M06",
+    "M07",
+    "M08",
+    "M09",
+    "M10",
+    "M11",
+    "M12"
+   ],
+   "headline": {
+    "speed": 91.8360451624869,
+    "unit": "tokens/sec",
+    "streams": 16,
+    "throughput": 219.79822275824026
+   },
+   "by": "ReclaimedNode",
+   "issue": 4,
+   "verified": true
   }
  ]
 }
