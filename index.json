@@ -36,6 +36,39 @@
    "verified": true
   },
   {
+   "path": "submissions/nvidia-dgx-spark-128-gb/deepseek-v4-1-flash-1214/2026-12-21-5.json",
+   "hardware": "NVIDIA DGX Spark, 128 GB",
+   "model": "DeepSeek V4.1 Flash 1214",
+   "engine": "TensorFold",
+   "quant": null,
+   "build": "Ollama 1.4.2",
+   "tool": "688915e",
+   "ranAt": "2026-12-21T10:36:03.764Z",
+   "steps": [
+    "M01",
+    "M02",
+    "M03",
+    "M04",
+    "M05",
+    "M06",
+    "M07",
+    "M08",
+    "M09",
+    "M10",
+    "M11",
+    "M12"
+   ],
+   "headline": {
+    "speed": 69.44529382426128,
+    "unit": "tokens/sec",
+    "streams": 16,
+    "throughput": 111.77653268101919
+   },
+   "by": "ReclaimedNode",
+   "issue": 5,
+   "verified": true
+  },
+  {
    "path": "submissions/nvidia-dgx-spark-128-gb/qwen4-35b-a3b-uncensored/2026-12-21-4.json",
    "hardware": "NVIDIA DGX Spark, 128 GB",
    "model": "Qwen4-35B-A3B Uncensored",
