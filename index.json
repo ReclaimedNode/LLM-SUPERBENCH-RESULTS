@@ -3,6 +3,39 @@
  "version": 1,
  "results": [
   {
+   "path": "submissions/2x-nvidia-dgx-spark-128-gb-each/deepseek-v4-1-flash-1214/2026-12-23-6.json",
+   "hardware": "2x NVIDIA DGX Spark, 128 GB each",
+   "model": "DeepSeek-V4.1-Flash-1214",
+   "engine": "TensorFold",
+   "quant": null,
+   "build": "Ollama 1.4.2",
+   "tool": "688915e",
+   "ranAt": "2026-12-23T04:34:27.911Z",
+   "steps": [
+    "M01",
+    "M02",
+    "M03",
+    "M04",
+    "M05",
+    "M06",
+    "M07",
+    "M08",
+    "M09",
+    "M10",
+    "M11",
+    "M12"
+   ],
+   "headline": {
+    "speed": 83.46314220273769,
+    "unit": "tokens/sec",
+    "streams": 16,
+    "throughput": 144.864582445205
+   },
+   "by": "ReclaimedNode",
+   "issue": 6,
+   "verified": true
+  },
+  {
    "path": "submissions/mac-studio-m5-ultra/deepseek-v4-1-flash-1214/2026-12-18-2.json",
    "hardware": "Mac Studio M5 Ultra",
    "model": "DeepSeek-V4.1-Flash-1214",
