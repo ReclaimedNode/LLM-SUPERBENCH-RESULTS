@@ -8,7 +8,7 @@
    "model": "DeepSeek-V4.1-Flash-1214",
    "engine": "TensorFold",
    "quant": null,
-   "build": "Ollama 1.4.2",
+   "build": "TensorFold 1.4.2",
    "tool": "688915e",
    "ranAt": "2026-12-23T04:34:27.911Z",
    "steps": [
@@ -74,7 +74,7 @@
    "model": "DeepSeek-V4.1-Flash-1214",
    "engine": "TensorFold",
    "quant": null,
-   "build": "Ollama 1.4.2",
+   "build": "TensorFold 1.4.2",
    "tool": "688915e",
    "ranAt": "2026-12-21T10:36:03.764Z",
    "steps": [
