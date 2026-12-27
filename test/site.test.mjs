@@ -1,8 +1,9 @@
 import assert from "node:assert/strict";
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
-import { ROOT, readAll, siteData } from "../.github/scripts/intake.mjs";
+import { ROOT, readAll, siteData, stampDates } from "../.github/scripts/intake.mjs";
 import { metricsOf, sentencesOf } from "../.github/scripts/metrics.mjs";
 import { boardHash, fmt, listedModel, metricList, rank, readHash } from "../docs/app.js";
 
@@ -117,4 +118,19 @@ test("a run is found by the name it was submitted with, and a link that filters 
   assert.equal(listedModel(list, "Deep-Seek"), "Deep-Seek");
   assert.equal(listedModel(list, ""), "");
   assert.deepEqual(rank(list, metric, { ...none, model: "Deep-Seek" }).rows.length, 2);
+});
+
+test("publishing a run moves the dates search engines read forward, never back", () => {
+  const root = mkdtempSync(join(tmpdir(), "stamp-"));
+  mkdirSync(join(root, "docs"));
+  writeFileSync(join(root, "docs/sitemap.xml"), "<lastmod>2026-12-27</lastmod>");
+  writeFileSync(join(root, "docs/index.html"), '{"dateModified":"2026-12-23"}');
+  const read = () => ["sitemap.xml", "index.html"].map((f) => readFileSync(join(root, "docs", f), "utf8").match(/\d{4}-\d\d-\d\d/)[0]);
+  const at = (day) => new Map([[{}, { published: { at: `${day}T10:00:00.000Z` } }], [{}, {}]]);
+  stampDates(at("2026-12-25"), root);
+  assert.deepEqual(read(), ["2026-12-27", "2026-12-25"]);
+  stampDates(at("2027-01-02"), root);
+  assert.deepEqual(read(), ["2027-01-02", "2027-01-02"]);
+  stampDates(new Map(), root);
+  assert.deepEqual(read(), ["2027-01-02", "2027-01-02"]);
 });

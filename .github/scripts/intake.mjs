@@ -209,12 +209,27 @@ export function resultsPage(rows) {
   return [...head, ...table, "", "To look at a run closely, download its file and open it with ADD ANOTHER RUN FILE on the tool's results page: its charts are drawn beside your own.", ""].join("\n");
 }
 
+/** The day the newest run was published, for search engines: in the sitemap and in the page's description of the data. A later date already there is kept. */
+export function stampDates(bundles, root = ROOT) {
+  const days = [...bundles.values()].map((b) => /^\d{4}-\d{2}-\d{2}/.exec(b.published?.at ?? "")?.[0]).filter(Boolean).sort();
+  const newest = days.at(-1);
+  if (!newest) return;
+  for (const [name, pattern] of [["docs/sitemap.xml", /(<lastmod>)(\d{4}-\d{2}-\d{2})/], ["docs/index.html", /("dateModified":")(\d{4}-\d{2}-\d{2})/]]) {
+    const path = join(root, name);
+    if (!existsSync(path)) continue;
+    const text = readFileSync(path, "utf8");
+    const stamped = text.replace(pattern, (all, before, day) => (day < newest ? before + newest : all));
+    if (stamped !== text) writeFileSync(path, stamped);
+  }
+}
+
 export function rebuild(root = ROOT) {
   const { rows, skipped, bundles } = readAll(root);
   mkdirSync(join(root, "docs"), { recursive: true });
   writeFileSync(join(root, "docs/data.json"), JSON.stringify(siteData(rows, bundles)) + "\n");
   writeFileSync(join(root, "RESULTS.md"), resultsPage(rows));
   writeFileSync(join(root, "index.json"), JSON.stringify({ format: "llm-super-bench-results-index", version: 1, results: rows }, null, 1) + "\n");
+  stampDates(bundles, root);
   return { rows: rows.length, skipped };
 }
 
@@ -298,8 +313,9 @@ async function main() {
   for (let attempt = 1; filed === null; attempt++) {
     const made = file(result.bundle, result.check.summary, n, issue.user?.login ?? "", verified);
     rebuild();
-    git("add", "--", "submissions", "RESULTS.md", "index.json", "docs/data.json");
-    if (git("status", "--porcelain", "--", "submissions", "RESULTS.md", "index.json", "docs/data.json").trim() === "") { filed = made; break; }
+    const written = ["submissions", "RESULTS.md", "index.json", "docs/data.json", "docs/index.html", "docs/sitemap.xml"];
+    git("add", "--", ...written);
+    if (git("status", "--porcelain", "--", ...written).trim() === "") { filed = made; break; }
     git("-c", "user.name=results-intake", "-c", "user.email=results-intake@users.noreply.github.com", "commit", "-m", `Results from issue #${n}`);
     try {
       git("push", "origin", `HEAD:${branch}`);

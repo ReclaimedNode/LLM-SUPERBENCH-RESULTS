@@ -27,16 +27,17 @@
   <!-- Inter and Oswald, the typefaces reclaimednode.com uses, are served from this site. Nothing is loaded from anywhere else. -->
   <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="fonts/oswald.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="style.css?v=3" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://bench.reclaimednode.com/#site","name":"LLM-Super-Bench Leaderboard","url":"https://bench.reclaimednode.com/","publisher":{"@id":"https://www.reclaimednode.com/#org"}},{"@type":"Organization","@id":"https://www.reclaimednode.com/#org","name":"Reclaimed Node LLC","url":"https://www.reclaimednode.com/","logo":"https://bench.reclaimednode.com/logo-icon.png"},{"@type":"Dataset","name":"LLM-Super-Bench results","description":"Runs of the LLM-Super-Bench standard test set on people's own machines: speed, wait times, quality scores and long-run figures for local AI models, one run per machine and model.","url":"https://bench.reclaimednode.com/","license":"https://creativecommons.org/licenses/by/4.0/","isAccessibleForFree":true,"creator":{"@id":"https://www.reclaimednode.com/#org"},"keywords":["local AI","LLM benchmark","tokens per second","inference hardware"],"distribution":[{"@type":"DataDownload","encodingFormat":"application/json","contentUrl":"https://bench.reclaimednode.com/data.json"}],"sameAs":"https://github.com/ReclaimedNode/LLM-SUPERBENCH-RESULTS"}]}</script>
+  <link rel="preload" href="data.json" as="fetch" crossorigin />
+  <link rel="stylesheet" href="style.css?v=4" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://bench.reclaimednode.com/#site","name":"LLM-Super-Bench Leaderboard","url":"https://bench.reclaimednode.com/","publisher":{"@id":"https://www.reclaimednode.com/#org"}},{"@type":"Organization","@id":"https://www.reclaimednode.com/#org","name":"Reclaimed Node LLC","url":"https://www.reclaimednode.com/","logo":"https://www.reclaimednode.com/images/logo-horizontal.webp"},{"@type":"Dataset","name":"LLM-Super-Bench results","description":"Runs of the LLM-Super-Bench standard test set on people's own machines: speed, wait times, quality scores and long-run figures for local AI models, one run per machine and model.","url":"https://bench.reclaimednode.com/","license":"https://creativecommons.org/licenses/by/4.0/","isAccessibleForFree":true,"dateModified":"2026-12-23","creator":{"@id":"https://www.reclaimednode.com/#org"},"keywords":["local AI","LLM benchmark","tokens per second","inference hardware"],"distribution":[{"@type":"DataDownload","encodingFormat":"application/json","contentUrl":"https://bench.reclaimednode.com/data.json"}],"sameAs":"https://github.com/ReclaimedNode/LLM-SUPERBENCH-RESULTS"}]}</script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to the results</a>
   <header class="top">
-    <a class="home" href="https://www.reclaimednode.com/"><img src="logo-icon.png" width="40" height="40" alt="" /><span>RECLAIMED <b>NODE</b></span></a>
+    <a class="home" href="https://www.reclaimednode.com/" aria-label="Reclaimed Node home"><img src="logo-icon.png" width="40" height="40" alt="" /><span>RECLAIMED <b>NODE</b></span></a>
     <nav aria-label="Sections">
       <a href="#/" data-nav="board">LEADERBOARD</a>
-      <a href="#/compare" data-nav="compare" hidden><span>COMPARE <span id="compare-count"></span></span></a>
+      <a href="#/compare" data-nav="compare"><span>COMPARE <span id="compare-count"></span></span></a>
       <a href="#/add" data-nav="add" class="primary"><span>ADD<span class="long"> YOUR</span> RIG</span></a>
     </nav>
   </header>
@@ -74,7 +75,7 @@
       <div class="scroll">
         <table id="board">
           <caption class="sr" id="board-caption">Leaderboard</caption>
-          <thead><tr><th scope="col" class="num">#</th><th scope="col">HARDWARE</th><th scope="col" class="hide-xs">MODEL</th><th scope="col" class="hide-s">SERVER</th><th scope="col" id="board-metric-head">RESULT</th><th scope="col" class="hide-s">RUN</th><th scope="col" class="hide-s">BY</th><th scope="col" class="pick"><span class="sr">Compare</span></th></tr></thead>
+          <thead><tr><th scope="col" class="num">#</th><th scope="col">HARDWARE</th><th scope="col" class="hide-xs">MODEL</th><th scope="col" class="hide-s">SERVER</th><th scope="col" id="board-metric-head">TOKENS/SEC · HIGHER IS BETTER</th><th scope="col" class="hide-s">RUN</th><th scope="col" class="hide-s">BY</th><th scope="col" class="pick"><span class="sr">Compare</span></th></tr></thead>
           <tbody><tr class="placeholder"><td colspan="8" id="loading" role="status">Loading the results…</td></tr></tbody>
         </table>
       </div>
@@ -108,7 +109,7 @@
       <h1 tabindex="-1">Compare runs</h1>
       <p class="lede" id="compare-lede"></p>
       <label class="check" id="compare-all-row"><input type="checkbox" id="compare-all" /> Also show figures only one of them has</label>
-      <div class="scroll"><table id="compare"><thead></thead><tbody></tbody></table></div>
+      <div class="scroll"><table id="compare" role="table" aria-label="Runs side by side"><thead role="rowgroup"></thead><tbody role="rowgroup"></tbody></table></div>
     </section>
 
     <section id="view-add" hidden>
@@ -134,6 +135,6 @@
     </nav>
     <p>Results repo: <a href="https://github.com/ReclaimedNode/LLM-SUPERBENCH-RESULTS">LLM-SUPERBENCH-RESULTS</a>, CC BY 4.0 · Tool: <a href="https://github.com/ReclaimedNode/LLM-Super-Bench">LLM-Super-Bench</a> · Made by <a href="https://www.reclaimednode.com/">Reclaimed Node LLC</a>, Kansas City</p>
   </footer>
-  <script type="module" src="app.js?v=4"></script>
+  <script type="module" src="app.js?v=5"></script>
 </body>
 </html>
