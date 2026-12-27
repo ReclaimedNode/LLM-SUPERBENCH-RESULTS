@@ -90,7 +90,7 @@ if (typeof document !== "undefined") start();
 async function start() {
   let data;
   try {
-    data = await (await fetch("data.json", { cache: "no-cache" })).json();
+    data = await (await fetch("data.json")).json();
     if (data?.format !== "llm-super-bench-results-site" || !Array.isArray(data.runs)) throw new Error();
   } catch {
     const cell = $("loading");
@@ -124,7 +124,7 @@ async function start() {
   const chips = (list, key, param) => {
     const counts = new Map();
     for (const r of runs) counts.set(r[key], (counts.get(r[key]) ?? 0) + 1);
-    list.append(...[...counts].sort((a, b) => a[0].localeCompare(b[0])).map(([name, n]) => h("li", {}, h("a", { href: boardHash({ [param]: name }), "aria-label": `${name}, ${n} ${n === 1 ? "run" : "runs"}` }, name, h("small", { "aria-hidden": "true" }, String(n))))));
+    list.append(...[...counts].sort((a, b) => a[0].localeCompare(b[0])).map(([name, n]) => h("li", {}, h("a", { href: boardHash({ [param]: name }) }, name, " ", h("small", {}, String(n), h("span", { class: "sr" }, n === 1 ? " run" : " runs"))))));
   };
   chips($("browse-hw"), "hardware", "hw");
   chips($("browse-model"), "model", "model");
@@ -142,7 +142,7 @@ async function start() {
 
   const server = (r) => [r.engine, r.quant].filter(Boolean).join(" · ") || "not reported";
   const name = (by) => (by === "ReclaimedNode" ? "Reclaimed Node" : by) || "unknown";
-  const who = (r) => (r.verified ? [h("span", { class: "mark", "aria-hidden": "true" }, "✓ "), h("span", { class: "sr" }, "Verified, "), name(r.by)] : [name(r.by)]);
+  const who = (r) => (r.verified ? [h("span", { class: "mark", "aria-hidden": "true" }, "✓ "), h("span", { class: "sr" }, "Our own run, "), name(r.by)] : [name(r.by)]);
 
   function board(s) {
     const metric = byId.get(s.metric) ?? byId.get(DEFAULT_METRIC) ?? metrics[0];
@@ -160,7 +160,7 @@ async function start() {
       body.append(h("tr", { class: i === 0 && rows.length > 1 ? "first" : null },
         // Equal figures share a place.
         h("td", { class: "num rank" }, String(rows.findIndex((y) => y.value === x.value) + 1)),
-        h("th", { scope: "row" }, h("a", { class: "hw", href: `#/run/${encodeURIComponent(r.id)}` }, r.hardware), h("small", { class: "sub" }, r.model)),
+        h("th", { scope: "row" }, h("a", { class: "hw", href: `#/run/${encodeURIComponent(r.id)}` }, r.hardware), h("small", { class: "sub" }, r.model), h("small", { class: "from" }, who(r))),
         h("td", { class: "hide-xs" }, r.model),
         h("td", { class: "hide-s dim" }, server(r)),
         h("td", { class: "result" }, h("b", {}, fmt(x.value)), h("small", {}, metric.unit), h("span", { class: "bar" }, bar)),
@@ -245,20 +245,27 @@ async function start() {
       return;
     }
     $("compare-lede").textContent = "The best figure in each row is marked. The percentage under a figure is its difference from the first run's.";
-    head.append(h("tr", {}, h("th", {}, "FIGURE"), chosen.map((r) => h("th", { class: "num" },
-      h("a", { href: `#/run/${encodeURIComponent(r.id)}` }, r.hardware), h("small", {}, `${r.model} · ${r.ranAt.slice(0, 10)}`),
-      h("button", { type: "button", on: { click: () => { location.hash = `#/compare?runs=${picked.filter((x) => x !== r.id).join(",")}`; } } }, "remove")))));
+    // Phones lay each row out as a grid (style.css), which can hide a table from screen readers, so the roles are spelled out.
+    // Up to three runs fit across a phone; only then can the names stay in view while the figures scroll.
+    $("compare").style.setProperty("--runs", String(chosen.length));
+    $("view-compare").classList.toggle("fits", chosen.length <= 3);
+    head.append(
+      h("tr", { role: "row", class: "names" }, h("th", { scope: "col", role: "columnheader" }, "FIGURE"), chosen.map((r) => h("th", { class: "num", scope: "col", role: "columnheader" },
+        h("a", { href: `#/run/${encodeURIComponent(r.id)}` }, r.hardware)))),
+      h("tr", { role: "row", class: "about" }, h("td", { role: "cell" }), chosen.map((r) => h("td", { class: "num", role: "cell" },
+        h("small", {}, `${r.model} · ${r.ranAt.slice(0, 10)}`),
+        h("button", { type: "button", "aria-label": `remove ${r.hardware}, ${r.model}`, on: { click: () => { location.hash = `#/compare?runs=${picked.filter((x) => x !== r.id).join(",")}`; } } }, "remove")))));
     let step = "";
     for (const m of metrics) {
       const values = chosen.map((r) => valueOf(r, m.id));
       const have = values.filter((v) => v !== null);
       if (have.length === 0 || (have.length < 2 && !s.all)) continue;
-      if (m.step !== step) { step = m.step; body.append(h("tr", { class: "group" }, h("td", { colspan: chosen.length + 1 }, h("span", {}, step), stepName(step)))); }
+      if (m.step !== step) { step = m.step; body.append(h("tr", { class: "group", role: "row" }, h("td", { role: "cell", colspan: chosen.length + 1 }, h("span", {}, step), stepName(step)))); }
       const best = m.better && have.length > 1 ? (m.better === "lower" ? Math.min(...have) : Math.max(...have)) : null;
-      body.append(h("tr", {}, h("td", {}, m.label, " ", h("span", { class: "dim" }, `(${m.unit})`)), values.map((v, i) => {
+      body.append(h("tr", { role: "row" }, h("th", { scope: "row", role: "rowheader" }, m.label, " ", h("span", { class: "dim" }, `(${m.unit})`)), values.map((v, i) => {
         const base = values[0];
         const diff = i > 0 && v !== null && base ? ((v - base) / Math.abs(base)) * 100 : null;
-        return h("td", { class: `num${v !== null && v === best && new Set(have).size > 1 ? " best" : ""}` }, v === null ? h("span", { class: "dim" }, "not run") : fmt(v), diff !== null ? h("small", { class: "diff" }, `${diff >= 0 ? "+" : ""}${diff.toFixed(0)}%`) : null);
+        return h("td", { role: "cell", class: `num${v !== null && v === best && new Set(have).size > 1 ? " best" : ""}` }, v === null ? h("span", { class: "dim" }, "not run") : fmt(v), diff !== null ? h("small", { class: "diff" }, `${diff >= 0 ? "+" : ""}${diff.toFixed(0)}%`) : null);
       })));
     }
     if (body.rows.length === 0) body.append(h("tr", {}, h("td", { colspan: chosen.length + 1, class: "dim" }, "These runs have no step in common.")));
