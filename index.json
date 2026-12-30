@@ -69,6 +69,39 @@
    "verified": true
   },
   {
+   "path": "submissions/mac-studio-m5-ultra/deepseek-v4-1-flash-1214-bot-dev-v4/2026-12-29-8.json",
+   "hardware": "Mac Studio M5 Ultra",
+   "model": "DeepSeek-V4.1-Flash-1214 (bot.dev v4)",
+   "engine": "mlx-serve",
+   "quant": null,
+   "build": "mlx-serve; drafter off, MTP off, KV cache off",
+   "tool": "5de9a4e",
+   "ranAt": "2026-12-29T05:13:35.018Z",
+   "steps": [
+    "M01",
+    "M02",
+    "M03",
+    "M04",
+    "M05",
+    "M06",
+    "M07",
+    "M08",
+    "M09",
+    "M10",
+    "M11",
+    "M12"
+   ],
+   "headline": {
+    "speed": 79.66439308750034,
+    "unit": "tokens/sec",
+    "streams": 16,
+    "throughput": 173.36046713012604
+   },
+   "by": "ReclaimedNode",
+   "issue": 8,
+   "verified": true
+  },
+  {
    "path": "submissions/nvidia-dgx-spark-128-gb/deepseek-v4-1-flash-1214/2026-12-21-5.json",
    "hardware": "NVIDIA DGX Spark, 128 GB",
    "model": "DeepSeek-V4.1-Flash-1214",
